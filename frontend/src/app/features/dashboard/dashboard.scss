@@ -1,0 +1,163 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 100%;
+  background: #FFFFFF;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  h1 {
+    margin: 0;
+    color: #253247;
+    font-size: 23px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 12px;
+  }
+}
+
+.location-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #EAEAEA;
+  border-radius: 6px;
+  color: #253247;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.location-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #138808;
+}
+
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    color: #253247;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #718096;
+    font-size: 11px;
+  }
+}
+
+.demo-label {
+  color: #B76B12;
+  background: #FFF7ED;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.map-placeholder {
+  min-height: 380px;
+  border: 1px solid #EAEAEA;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #FFFFFF;
+  text-align: center;
+  padding: 24px;
+
+  > mat-icon {
+    color: #000080;
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #253247;
+  }
+
+  p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+  }
+
+  span {
+    color: #000080;
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
+
+.statistics-placeholder {
+  min-height: 120px;
+  border: 1px dashed #CBD5E1;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #94A3B8;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    gap: 20px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 20px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .map-placeholder {
+    min-height: 300px;
+  }
+}

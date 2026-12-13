@@ -1,0 +1,171 @@
+<section class="filter-panel">
+
+  <div class="filter-header">
+
+    <div class="filter-heading">
+      <mat-icon>tune</mat-icon>
+
+      <div>
+        <h3>Filter Dashboard</h3>
+        <p>Choose geographical and crime parameters</p>
+      </div>
+    </div>
+
+    <button
+      mat-button
+      class="reset-button"
+      (click)="resetFilters()"
+    >
+      <mat-icon>refresh</mat-icon>
+      Reset
+    </button>
+
+  </div>
+
+  <div class="filter-grid">
+
+    <!-- COUNTRY -->
+    <mat-form-field appearance="outline">
+      <mat-label>Country</mat-label>
+      <mat-select
+        [value]="filters().country"
+        (selectionChange)="updateFilter('country', $event.value)"
+      >
+        <mat-option value="India">India</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- STATE -->
+    <mat-form-field appearance="outline">
+      <mat-label>State</mat-label>
+      <mat-select
+        [value]="filters().state"
+        (selectionChange)="onStateChange($event.value)"
+      >
+        <mat-option value="">All States</mat-option>
+
+        @for (state of states; track state) {
+          <mat-option [value]="state">
+            {{ state }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- DISTRICT -->
+    <mat-form-field appearance="outline">
+      <mat-label>District</mat-label>
+      <mat-select
+        [value]="filters().district"
+        [disabled]="!filters().state"
+        (selectionChange)="onDistrictChange($event.value)"
+      >
+        <mat-option value="">All Districts</mat-option>
+
+        @for (district of districts; track district) {
+          <mat-option [value]="district">
+            {{ district }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- CITY -->
+    <mat-form-field appearance="outline">
+      <mat-label>City</mat-label>
+      <mat-select
+        [value]="filters().city"
+        [disabled]="!filters().district"
+        (selectionChange)="updateFilter('city', $event.value)"
+      >
+        <mat-option value="">All Cities</mat-option>
+
+        @for (city of cities; track city) {
+          <mat-option [value]="city">
+            {{ city }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- DATE RANGE -->
+    <mat-form-field appearance="outline">
+      <mat-label>Date Range</mat-label>
+      <mat-select
+        [value]="filters().dateRange"
+        (selectionChange)="updateFilter('dateRange', $event.value)"
+      >
+        @for (range of dateRanges; track range.value) {
+          <mat-option [value]="range.value">
+            {{ range.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- CRIME CATEGORY -->
+    <mat-form-field appearance="outline">
+      <mat-label>Crime Category</mat-label>
+      <mat-select
+        [value]="filters().crimeCategory"
+        (selectionChange)="updateFilter('crimeCategory', $event.value)"
+      >
+        @for (category of crimeCategories; track category.value) {
+          <mat-option [value]="category.value">
+            {{ category.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- SEVERITY -->
+    <mat-form-field appearance="outline">
+      <mat-label>Severity</mat-label>
+      <mat-select
+        [value]="filters().severity"
+        (selectionChange)="updateFilter('severity', $event.value)"
+      >
+        @for (level of severityLevels; track level.value) {
+          <mat-option [value]="level.value">
+            {{ level.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- CASE STATUS -->
+    <mat-form-field appearance="outline">
+      <mat-label>Case Status</mat-label>
+      <mat-select
+        [value]="filters().caseStatus"
+        (selectionChange)="updateFilter('caseStatus', $event.value)"
+      >
+        @for (status of caseStatuses; track status.value) {
+          <mat-option [value]="status.value">
+            {{ status.label }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <div class="filter-footer">
+
+    <span class="filter-note">
+      <mat-icon>info_outline</mat-icon>
+      Filters apply to dashboard statistics and map
+    </span>
+
+    <button
+      mat-flat-button
+      class="apply-button"
+      (click)="applyFilters()"
+    >
+      <mat-icon>filter_alt</mat-icon>
+      Apply Filters
+    </button>
+
+  </div>
+
+</section>

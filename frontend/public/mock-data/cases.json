@@ -1,0 +1,6 @@
+[
+  {"id":"CASE-DEMO-201","title":"Demonstration inquiry 201","profileIds":["CT-DEMO-1001","CT-DEMO-1002"],"status":"IN_PROGRESS"},
+  {"id":"CASE-DEMO-204","title":"Demonstration inquiry 204","profileIds":["CT-DEMO-1001","CT-DEMO-1003"],"status":"UNDER_REVIEW"},
+  {"id":"CASE-DEMO-207","title":"Demonstration inquiry 207","profileIds":["CT-DEMO-1002","CT-DEMO-1004"],"status":"CLOSED"},
+  {"id":"CASE-DEMO-209","title":"Demonstration inquiry 209","profileIds":["CT-DEMO-1003","CT-DEMO-1005"],"status":"OPEN"}
+]

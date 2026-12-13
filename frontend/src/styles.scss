@@ -1,0 +1,182 @@
+
+@use '@angular/material' as mat;
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+
+html {
+  height: 100%;
+
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary:  mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+  ));
+}
+
+
+:root {
+  /* Brand colours */
+  --ct-saffron: #FF9933;
+  --ct-green: #138808;
+  --ct-navy: #000080;
+
+  /* Application surfaces */
+  --ct-background: #FFFFFF;
+  --ct-surface: #FFFFFF;
+  --ct-sidebar: #FFFFFF;
+
+  /* Text */
+  --ct-text-primary: #253247;
+  --ct-text-secondary: #64748B;
+  --ct-text-muted: #94A3B8;
+
+  /* Borders */
+  --ct-border: #EAEAEA;
+
+  /* Semantic colours */
+  --ct-primary: #000080;
+  --ct-success: #138808;
+  --ct-warning: #B45309;
+  --ct-danger: #DC2626;
+
+  /* Layout */
+  --ct-sidebar-width: 240px;
+  --ct-header-height: 64px;
+
+  /* Effects */
+  --ct-radius-md: 8px;
+  --ct-radius-lg: 12px;
+  --ct-shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+html,
+body {
+  background: #FFFFFF;
+  color: var(--ct-text-primary);
+}
+
+/* Dark theme application tokens */
+html[data-theme='dark'] {
+  --ct-sidebar: #101F33;
+  --ct-sidebar-dark: #0B1727;
+
+  --ct-background: #111827;
+  --ct-surface: #1F2937;
+  --ct-border: #374151;
+
+  --ct-text-primary: #F3F4F6;
+  --ct-text-secondary: #CBD5E1;
+  --ct-text-muted: #9CA3AF;
+
+  --ct-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ct-background);
+  color: var(--ct-text-primary);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Accessible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--ct-primary);
+  outline-offset: 3px;
+}
+
+/* Larger text preference */
+html.a11y-large-text {
+  font-size: 112.5%;
+}
+
+/* High contrast preference */
+html.a11y-high-contrast {
+  --ct-text-primary: #000000;
+  --ct-text-secondary: #202020;
+  --ct-border: #555555;
+  --ct-primary: #005FCC;
+}
+
+html[data-theme='dark'].a11y-high-contrast {
+  --ct-text-primary: #FFFFFF;
+  --ct-text-secondary: #FFFFFF;
+  --ct-border: #FFFFFF;
+  --ct-primary: #8FC5FF;
+}
+
+/* Reduced motion preference */
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Skip navigation link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--ct-surface);
+  color: var(--ct-text-primary);
+  border: 2px solid var(--ct-primary);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Material surfaces */
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel {
+  background: var(--ct-surface) !important;
+  color: var(--ct-text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --ct-sidebar-width: 280px;
+  }
+}

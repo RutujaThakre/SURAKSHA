@@ -1,0 +1,25 @@
+<div class="history-page">
+  <a class="back-link" routerLink="/locations">← Location Intelligence</a>
+  @if (loading()) { <section class="history-card" role="status">Loading profile location history…</section> }
+  @else if (error()) { <section class="history-card error" role="alert"><h1>Location history unavailable</h1><p>Could not load synthetic mock data.</p><a routerLink="/locations">Return to Location Intelligence</a></section> }
+  @else if (!profile()) { <section class="history-card error"><h1>Profile not found</h1><p>No synthetic profile matches {{ profileId }}.</p><a routerLink="/locations">Return to Location Intelligence</a></section> }
+  @else {
+    <header class="history-heading"><div><p class="eyebrow">PROFILE LOCATION HISTORY · DEMONSTRATION DATA</p><h1>{{ profile()!.name }}</h1><p>{{ profile()!.alias }} <span>·</span> Profile ID: {{ profile()!.id }}</p></div><span class="class-badge">{{ profile()!.classification }} classification</span></header>
+    <section class="history-kpis"><article><span>Location records</span><strong>{{ records().length }}</strong></article><article><span>Mapped records</span><strong>{{ mapped().length }}</strong></article><article><span>Unmapped / invalid</span><strong>{{ records().length - mapped().length }}</strong></article><article><span>Associated cases</span><strong>{{ associatedCases().length }}</strong></article></section>
+    @if (records().length === 0) { <section class="history-card"><h2>No location records</h2><p>This synthetic profile has no historical observations.</p></section> }
+    @else {
+      <section class="history-grid">
+        <article class="history-card map-card"><div class="title-row"><div><h2>Historical observations</h2><p>Observation sequence only — not a travel route.</p></div><span>{{ mapped().length }} mapped</span></div>
+          @if (mapped().length) { <app-location-map [records]="records()" [selectedId]="selectedId()" (recordSelected)="select($event)" /> } @else { <div class="no-map">No records for this profile have valid coordinates. Timeline and records remain available.</div> }
+        </article>
+        <aside class="history-card latest-card"><h2>Latest recorded observation</h2>
+          @if (latest(); as record) { <span class="record-tag">{{ record.id }}</span><h3>{{ record.locationName }}</h3><dl><dt>Recorded</dt><dd>{{ record.recordedAt | date:'dd MMM yyyy, h:mm a' }}</dd><dt>Case</dt><dd>{{ caseTitle(record.caseId) }}</dd><dt>Coordinates</dt><dd>@if (record.geoLocation && record.mappingStatus === 'MAPPED') { {{ record.geoLocation.coordinates[1] }}, {{ record.geoLocation.coordinates[0] }} } @else { Not available }</dd><dt>Status</dt><dd>{{ record.mappingStatus }}</dd></dl><p>{{ record.notes }}</p> }
+          <h3 class="cases-heading">Associated cases</h3>
+          @if (associatedCases().length) { @for (item of associatedCases(); track item.id) { <div class="case-row"><span>{{ item.id }}</span><strong>{{ item.status.replace('_',' ') }}</strong></div> } } @else { <p>No associated cases in the synthetic fixture.</p> }
+        </aside>
+      </section>
+      <section class="history-card timeline-card"><h2>Location history timeline</h2><div class="history-timeline">@for (record of records(); track record.id) { <button type="button" [class.selected]="record.id === selectedId()" (click)="select(record.id)" [attr.aria-pressed]="record.id === selectedId()"><span>{{ record.recordedAt | date:'dd MMM yyyy, h:mm a' }}</span><strong>{{ record.id }}</strong><small>{{ record.locationName }} · {{ record.mappingStatus }}</small></button> }</div></section>
+      <section class="history-card table-card"><div class="title-row"><div><h2>Location records</h2><p>Every historical observation is available in this table.</p></div><span>{{ records().length }} records</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Date &amp; time</th><th scope="col">Record ID</th><th scope="col">Location</th><th scope="col">Case</th><th scope="col">Coordinates</th><th scope="col">Mapping status</th></tr></thead><tbody>@for (record of records(); track record.id) { <tr [class.selected-row]="record.id === selectedId()" (click)="select(record.id)"><td>{{ record.recordedAt | date:'dd MMM yyyy, h:mm a' }}</td><td>{{ record.id }}</td><td>{{ record.locationName }}</td><td>{{ record.caseId ?? '—' }}</td><td>@if (record.geoLocation && record.mappingStatus === 'MAPPED') { {{ record.geoLocation.coordinates[1] }}, {{ record.geoLocation.coordinates[0] }} } @else { — }</td><td><span class="mapping" [class.unmapped]="record.mappingStatus !== 'MAPPED'">{{ record.mappingStatus }}</span></td></tr> }</tbody></table></div></section>
+    }
+  }
+</div>

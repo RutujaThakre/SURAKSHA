@@ -1,0 +1,64 @@
+
+<section class="map-card">
+  <div class="map-header">
+    <div>
+      <h2>Crime Hotspots</h2>
+      <p class="map-subtitle">
+        Geographic distribution of reported crime activity
+      </p>
+    </div>
+
+    <div class="map-location">
+      <span class="location-dot"></span>
+      Nagpur, Maharashtra
+    </div>
+  </div>
+
+  <div class="map-summary">
+    <div class="summary-item">
+      <span class="summary-label">Visible hotspots</span>
+      <strong>{{ visibleHotspots().length }}</strong>
+    </div>
+
+    <div class="summary-item">
+      <span class="summary-label">Incidents represented</span>
+      <strong>{{ totalIncidents() }}</strong>
+    </div>
+
+    <span class="demo-label">Synthetic data</span>
+  </div>
+
+  <div
+    #mapContainer
+    class="map-canvas"
+    aria-label="Interactive crime hotspot map of Nagpur">
+  </div>
+
+  <div class="map-footer">
+    <div class="legend">
+      <span class="legend-item">
+        <i class="legend-dot low"></i>
+        Low
+      </span>
+
+      <span class="legend-item">
+        <i class="legend-dot medium"></i>
+        Medium
+      </span>
+
+      <span class="legend-item">
+        <i class="legend-dot high"></i>
+        High
+      </span>
+
+      <span class="legend-item">
+        <i class="legend-dot critical"></i>
+        Critical
+      </span>
+    </div>
+
+    <span class="map-hint">
+      Select a marker for hotspot details
+    </span>
+  </div>
+</section>

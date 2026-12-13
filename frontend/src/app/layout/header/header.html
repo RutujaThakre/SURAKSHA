@@ -1,0 +1,136 @@
+
+<mat-toolbar class="app-header">
+
+  <!-- LEFT: APPLICATION BRAND -->
+  <div class="header-brand">
+
+    <button
+      mat-icon-button
+      class="menu-toggle"
+      aria-label="Toggle navigation menu"
+      matTooltip="Toggle navigation"
+      (click)="menuToggle.emit()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="brand-logo" aria-hidden="true">
+      <mat-icon>shield</mat-icon>
+    </div>
+
+    <span class="brand-name">
+      <div>SURAKSHA</div>
+      <!-- <div>Geospatial Crime Surveillance & Intelligence</div> -->
+    </span>
+  </div>
+
+  <!-- CENTRE: CURRENT FEATURE -->
+  <div class="header-page-title">
+    <span>{{ pageTitle() }}</span>
+  </div>
+
+  <!-- RIGHT: USER PREFERENCES -->
+  <div class="header-actions">
+
+    <!-- THEME -->
+    <button
+      mat-icon-button
+      [attr.aria-label]="preferences.theme() === 'light'
+        ? 'Switch to dark theme'
+        : 'Switch to light theme'"
+      [matTooltip]="preferences.theme() === 'light'
+        ? 'Dark theme'
+        : 'Light theme'"
+      (click)="preferences.toggleTheme()"
+    >
+      <mat-icon>
+        {{ preferences.theme() === 'light' ? 'dark_mode' : 'light_mode' }}
+      </mat-icon>
+    </button>
+
+    <!-- ACCESSIBILITY -->
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="accessibilityMenu"
+      aria-label="Accessibility settings"
+      matTooltip="Accessibility"
+    >
+      <mat-icon>accessibility_new</mat-icon>
+    </button>
+
+    <mat-menu #accessibilityMenu="matMenu">
+      <div class="menu-heading">Accessibility settings</div>
+
+      <button
+        mat-menu-item
+        [attr.aria-pressed]="preferences.largeText()"
+        (click)="preferences.toggleLargeText()"
+      >
+        <mat-icon>format_size</mat-icon>
+        <span>
+          {{ preferences.largeText() ? 'Normal text size' : 'Larger text' }}
+        </span>
+      </button>
+
+      <button
+        mat-menu-item
+        [attr.aria-pressed]="preferences.highContrast()"
+        (click)="preferences.toggleHighContrast()"
+      >
+        <mat-icon>contrast</mat-icon>
+        <span>
+          {{ preferences.highContrast() ? 'Normal contrast' : 'High contrast' }}
+        </span>
+      </button>
+
+      <button
+        mat-menu-item
+        [attr.aria-pressed]="preferences.reducedMotion()"
+        (click)="preferences.toggleReducedMotion()"
+      >
+        <mat-icon>motion_photos_off</mat-icon>
+        <span>
+          {{ preferences.reducedMotion() ? 'Enable motion' : 'Reduce motion' }}
+        </span>
+      </button>
+    </mat-menu>
+
+    <!-- LANGUAGE -->
+    <mat-select
+      class="language-select"
+      [value]="preferences.language()"
+      (selectionChange)="onLanguageChange($event.value)"
+      aria-label="Select application language"
+    >
+      <mat-option value="en">EN</mat-option>
+      <mat-option value="hi">हिन्दी</mat-option>
+      <mat-option value="mr">मराठी</mat-option>
+    </mat-select>
+
+    <!-- USER PROFILE -->
+    <button
+      mat-button
+      class="profile-button"
+      [matMenuTriggerFor]="profileMenu"
+      aria-label="Open user profile menu"
+    >
+      <span class="profile-avatar" aria-hidden="true">DI</span>
+
+      <span class="profile-info">
+        <span class="profile-name">Demo Investigator</span>
+        <span class="profile-role">Investigator</span>
+      </span>
+
+      <mat-icon>expand_more</mat-icon>
+    </button>
+
+    <mat-menu #profileMenu="matMenu">
+      <div class="profile-menu-info">
+        <strong>Demo Investigator</strong>
+        <span>investigator&#64;crimetrack.demo</span>
+        <small>Investigator</small>
+      </div>
+    </mat-menu>
+
+  </div>
+</mat-toolbar>

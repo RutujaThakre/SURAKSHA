@@ -1,0 +1,40 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--ct-background);
+}
+
+.app-sidenav {
+  width: var(--ct-sidebar-width);
+  background: var(--ct-sidebar);
+  border: none;
+}
+
+.app-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ct-background);
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  outline-offset: -3px;
+}
+
+@media (max-width: 768px) {
+  .app-sidenav {
+    width: min(280px, 85vw);
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+}

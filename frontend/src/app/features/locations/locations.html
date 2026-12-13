@@ -1,0 +1,67 @@
+<div class="location-page">
+  <header class="page-heading">
+    <div><p class="eyebrow">CRIMETRACK / SYNTHETIC DATA</p><h1>Location Intelligence</h1><p>Explore historical location observations across fictional profiles.</p></div>
+    <span class="demo-badge"><span></span> Demonstration data</span>
+  </header>
+
+  <section class="filter-bar" aria-label="Location record filters">
+    <label>Profile
+      <select [value]="profileFilter()" (change)="onProfileChange($any($event.target).value)">
+        <option value="all">All profiles</option>
+        @for (profile of profiles(); track profile.id) { <option [value]="profile.id">{{ profile.name }} · {{ profile.id }}</option> }
+      </select>
+    </label>
+    <label>Date range
+      <select [value]="rangeFilter()" (change)="rangeFilter.set($any($event.target).value)">
+        <option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All dates</option>
+      </select>
+    </label>
+    <div class="filter-kpis" aria-live="polite"><span><b>{{ filtered().length }}</b> records</span><span><b>{{ mapped().length }}</b> mapped</span><span><b>{{ unmapped() }}</b> unmapped</span><span><b>{{ uniqueProfiles() }}</b> profiles</span></div>
+    <span class="filter-note">Local time</span>
+  </section>
+
+  @if (loading()) { <div class="state-card" role="status">Loading synthetic location records…</div> }
+  @else if (error()) { <div class="state-card error-state" role="alert"><h2>Could not load location data</h2><p>The mock data request failed. Please retry.</p><button type="button" class="button-primary" (click)="load()">Retry</button></div> }
+  @else {
+    @if (filtered().length === 0) {
+      <section class="state-card"><h2>No observations match these filters</h2><p>Try a wider date range or select all profiles.</p></section>
+    } @else {
+      <section class="main-grid">
+        <article class="panel map-panel">
+          <div class="section-title"><div><h2>Historical observations</h2><p>Markers show recorded observation points.</p></div><span class="count-chip">{{ mapped().length }} mapped</span></div>
+          @if (mapped().length) { <app-location-map [records]="filtered()" [selectedId]="selectedId()" (recordSelected)="select($event)" /> }
+          @else { <div class="map-empty">No valid coordinates are available for the current results. Records remain in the timeline and table.</div> }
+          <div class="map-caption"><span class="legend-dot"></span> Mapped observation <span class="sequence-note">Observation sequence only — not a travel route</span></div>
+        </article>
+        <aside class="panel detail-panel" aria-live="polite">
+          <div class="section-title"><div><h2>Selected observation</h2><p>Choose a marker or timeline entry.</p></div></div>
+          @if (selectedRecord(); as record) {
+            <span class="record-id">{{ record.id }}</span><h3>{{ record.locationName }}</h3>
+            <dl><dt>Recorded</dt><dd>{{ record.recordedAt | date:'dd MMM yyyy, h:mm a' }}</dd><dt>Profile</dt><dd>{{ profileName(record.profileId) }}</dd><dt>Case</dt><dd>{{ caseTitle(record.caseId) }}</dd><dt>Mapping status</dt><dd>{{ record.mappingStatus }}</dd><dt>Coordinates</dt><dd>@if (record.geoLocation && record.mappingStatus === 'MAPPED') { {{ record.geoLocation.coordinates[1] }}, {{ record.geoLocation.coordinates[0] }} } @else { Not available }</dd><dt>Source</dt><dd>{{ record.source }}</dd></dl>
+            <p class="record-note">{{ record.notes }}</p>
+          } @else { <p class="muted">Select a record to view its details.</p> }
+        </aside>
+      </section>
+
+      <div class="bottom-grid">
+      <section class="panel timeline-panel">
+        <div class="section-title"><div><h2>Chronological timeline</h2><p>All observations are ordered by recorded time.</p></div></div>
+        <div class="timeline-list">
+          @for (record of filtered(); track record.id) {
+            <button type="button" class="timeline-item" [class.selected]="record.id === selectedId()" (click)="select(record.id)" [attr.aria-pressed]="record.id === selectedId()">
+              <span class="timeline-marker" [class.unmapped]="record.mappingStatus !== 'MAPPED'"></span><time>{{ record.recordedAt | date:'dd MMM, h:mm a' }}</time><strong>{{ record.locationName }}</strong><small>{{ record.id }} · {{ profileName(record.profileId) }} · {{ record.mappingStatus }}</small>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="section-title"><div><h2>Recent location records</h2><p>Accessible record list for all filtered observations.</p></div><span class="count-chip">{{ filtered().length }} records</span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Date &amp; time</th><th scope="col">Record ID</th><th scope="col">Location</th><th scope="col">Profile</th><th scope="col">Mapping status</th></tr></thead><tbody>
+          @for (record of recent(); track record.id) { <tr [class.row-selected]="record.id === selectedId()" (click)="select(record.id)"><td>{{ record.recordedAt | date:'dd MMM yyyy, h:mm a' }}</td><td>{{ record.id }}</td><td>{{ record.locationName }}</td><td>{{ profileName(record.profileId) }}</td><td><span class="status-pill" [class.status-warn]="record.mappingStatus !== 'MAPPED'">{{ record.mappingStatus }}</span></td></tr> }
+        </tbody></table></div>
+      </section>
+      </div>
+    }
+  }
+</div>

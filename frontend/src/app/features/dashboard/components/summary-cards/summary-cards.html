@@ -1,0 +1,39 @@
+<section class="summary-grid">
+
+  @for (card of cards; track card.title) {
+
+    <article
+      class="summary-card"
+      [class.navy]="card.accent === 'navy'"
+      [class.saffron]="card.accent === 'saffron'"
+      [class.green]="card.accent === 'green'"
+      [class.red]="card.accent === 'red'"
+    >
+
+      <div class="card-top">
+
+        <div class="card-icon">
+          <mat-icon>{{ card.icon }}</mat-icon>
+        </div>
+
+        <span class="card-label">
+          {{ card.title }}
+        </span>
+
+      </div>
+
+      <div class="card-value">
+        {{ card.value | number }}
+      </div>
+
+      <div class="card-description">
+        {{ card.description }}
+      </div>
+
+      <div class="card-accent-line"></div>
+
+    </article>
+
+  }
+
+</section>

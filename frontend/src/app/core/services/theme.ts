@@ -57,7 +57,7 @@ export class Theme {
 
   private readPreferences(): ThemePreferences {
     const defaults: ThemePreferences = {
-      theme: 'light',
+      theme: 'dark',
       largeText: false,
       highContrast: false,
       reducedMotion: false,
@@ -70,7 +70,7 @@ export class Theme {
       if (typeof saved !== 'object' || saved === null) return defaults;
       const value = saved as Partial<ThemePreferences>;
       return {
-        theme: value.theme === 'dark' ? 'dark' : 'light',
+        theme: value.theme === 'light' ? 'light' : 'dark',
         largeText: value.largeText === true,
         highContrast: value.highContrast === true,
         reducedMotion: value.reducedMotion === true,

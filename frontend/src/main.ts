@@ -23,7 +23,7 @@ try {
     }
   }
 } catch {
-  // Use the default light theme if browser storage is unavailable.
+  // Use the default dark theme if browser storage is unavailable.
 }
 
 bootstrapApplication(App, appConfig).catch((err) => console.error(err));

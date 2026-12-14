@@ -64,7 +64,7 @@ export class Header {
           route = route.firstChild;
         }
 
-        const title = route.snapshot.data['title'] ?? 'Dashboard';
+        const title = route.snapshot?.data?.['title'] ?? 'Dashboard';
         this.pageTitle.set(title);
         this.title.setTitle(`${this.i18n.text(title)} | SURAKSHA`);
       });

@@ -14,7 +14,7 @@
         bindValue="id"
         [clearable]="false"
         [searchable]="true"
-        [searchFn]="searchProfiles"
+        [searchFn]="searchProfileOptions"
         [ngModel]="profileFilter()"
         [placeholder]="'allProfiles' | tr"
         [attr.aria-label]="'profile' | tr"
@@ -34,6 +34,17 @@
         (ngModelChange)="onDateRangeChange($event)"
       />
     </label>
+    <button
+      type="button"
+      class="profile-search-toggle"
+      (click)="toggleProfileSearch()"
+      [attr.aria-expanded]="profileSearchOpen()"
+      aria-controls="profile-search-panel"
+      [attr.aria-label]="profileSearchOpen() ? 'Close profile search' : 'Search profiles'"
+      [title]="profileSearchOpen() ? 'Close profile search' : 'Search profiles'"
+    >
+      <mat-icon>{{ profileSearchOpen() ? 'close' : 'search' }}</mat-icon>
+    </button>
     <div class="filter-kpis" aria-live="polite">
       <span
         ><b>{{ filtered().length }}</b> {{ 'records' | tr }}</span
@@ -45,6 +56,53 @@
         ><b>{{ uniqueProfiles() }}</b> {{ 'profilesCount' | tr }}</span
       >
     </div>
+    @if (profileSearchOpen()) {
+      <div class="profile-search-panel" id="profile-search-panel">
+        <div class="profile-search-input">
+          <label for="profile-search">Search profiles</label>
+          <input
+            id="profile-search"
+            type="search"
+            [ngModel]="profileSearchTerm()"
+            (ngModelChange)="profileSearchTerm.set($event)"
+            (keydown.enter)="runProfileSearch()"
+            placeholder="Name, ID, address, case or record"
+            autocomplete="off"
+          />
+        </div>
+        <button
+          type="button"
+          class="profile-search-submit"
+          (click)="runProfileSearch()"
+          [disabled]="profileSearchLoading() || !profileSearchTerm().trim()"
+        >
+          @if (profileSearchLoading()) {
+            <span class="search-spinner" aria-hidden="true"></span>
+            Searching
+          } @else {
+            <mat-icon>search</mat-icon>
+            Search
+          }
+        </button>
+        @if (profileSearchComplete() && profileSearchResults().length > 0) {
+          <label class="profile-search-results">
+            Matching profiles
+            <ng-select
+              [items]="profileSearchResults()"
+              bindLabel="label"
+              bindValue="id"
+              [clearable]="false"
+              [searchable]="false"
+              [ngModel]="profileSearchSelection()"
+              placeholder="Select a profile"
+              (ngModelChange)="profileSearchSelection.set($event); selectSearchResult($event)"
+            />
+          </label>
+        } @else if (profileSearchComplete()) {
+          <p class="profile-search-empty" role="status">No profiles found. Try another name, ID or location.</p>
+        }
+      </div>
+    }
   </section>
 
   @if (loading()) {

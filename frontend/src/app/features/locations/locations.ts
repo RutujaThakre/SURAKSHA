@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, from, map, mergeMap, Observable, of, toArray } from 'rxjs';
+import { MatIconModule } from '@angular/material/icon';
 import { LocationMap } from './location-map';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { TranslatePipe } from '../../core/services/translate.pipe';
@@ -29,7 +30,7 @@ interface ProfileOption {
 }
 
 @Component({
-  imports: [DatePipe, LocationMap, NgSelectComponent, TranslatePipe, FormsModule],
+  imports: [DatePipe, LocationMap, NgSelectComponent, TranslatePipe, FormsModule, MatIconModule],
   selector: 'app-locations',
   styleUrl: './locations.scss',
   templateUrl: './locations.html',
@@ -44,6 +45,12 @@ export class Locations {
   readonly rangeFilter = signal('30');
   readonly selectedId = signal<string | null>(null);
   readonly fullscreenElement = signal<HTMLElement | null>(null);
+  readonly profileSearchOpen = signal(false);
+  readonly profileSearchTerm = signal('');
+  readonly profileSearchResults = signal<ProfileOption[]>([]);
+  readonly profileSearchSelection = signal<string | null>(null);
+  readonly profileSearchComplete = signal(false);
+  readonly profileSearchLoading = signal(false);
 
   constructor(
     private readonly http: HttpClient,
@@ -70,9 +77,69 @@ export class Locations {
     ];
   }
 
-  searchProfiles(term: string, profile: ProfileOption): boolean {
+  searchProfileOptions(term: string, profile: ProfileOption): boolean {
     const query = term.trim().toLowerCase();
     return `${profile.name} ${profile.alias} ${profile.id}`.toLowerCase().includes(query);
+  }
+
+  toggleProfileSearch(): void {
+    this.profileSearchOpen.update((open) => !open);
+    this.profileSearchComplete.set(false);
+    this.profileSearchResults.set([]);
+    this.profileSearchSelection.set(null);
+  }
+
+  runProfileSearch(): void {
+    const query = this.profileSearchTerm().trim().toLowerCase();
+    this.profileSearchComplete.set(false);
+    this.profileSearchResults.set([]);
+    if (!query) return;
+
+    this.profileSearchLoading.set(true);
+    requestAnimationFrame(() => {
+      const searchText = new Map(
+        this.profiles().map((profile) => [
+          profile.id,
+          `${profile.id} ${profile.name} ${profile.alias} ${profile.classification} ${profile.status}`.toLowerCase(),
+        ]),
+      );
+
+      const addSearchText = (profileId: string, value: string): void => {
+        const current = searchText.get(profileId);
+        if (current !== undefined) searchText.set(profileId, `${current} ${value.toLowerCase()}`);
+      };
+
+      for (const record of this.records()) {
+        addSearchText(
+          record.profileId,
+          `${record.id} ${record.caseId ?? ''} ${record.recordedAt} ${record.locationName} ${record.source} ${record.notes} ${record.mappingStatus} ${record.geoLocation?.coordinates.join(' ') ?? ''}`,
+        );
+      }
+
+      for (const item of this.cases()) {
+        for (const profileId of item.profileIds) {
+          addSearchText(profileId, `${item.id} ${item.title} ${item.status}`);
+        }
+      }
+
+      const results = this.profiles()
+        .filter((profile) => searchText.get(profile.id)?.includes(query))
+        .map(({ id, name, alias }) => ({ id, name, alias, label: `${name} · ${id}` }));
+
+      this.profileSearchResults.set(results);
+      this.profileSearchComplete.set(true);
+      this.profileSearchLoading.set(false);
+    });
+  }
+
+  selectSearchResult(profileId: string): void {
+    if (!profileId) return;
+    this.onProfileChange(profileId);
+    this.profileSearchOpen.set(false);
+    this.profileSearchTerm.set('');
+    this.profileSearchResults.set([]);
+    this.profileSearchSelection.set(null);
+    this.profileSearchComplete.set(false);
   }
 
   dateRanges(): { label: string; value: string }[] {

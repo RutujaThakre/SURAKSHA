@@ -1,0 +1,10 @@
+[
+  {"id":1,"area":"Sitabuldi","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1458,"longitude":79.0882,"incidentCount":42,"crimeCategory":"theft","severity":"high","caseStatus":"investigation","lastReported":"2026-12-11T09:00:00Z"},
+  {"id":2,"area":"Dharampeth","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1375,"longitude":79.0608,"incidentCount":28,"crimeCategory":"robbery","severity":"medium","caseStatus":"open","lastReported":"2026-12-08T09:00:00Z"},
+  {"id":3,"area":"Sadar","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1585,"longitude":79.0825,"incidentCount":35,"crimeCategory":"assault","severity":"high","caseStatus":"pending","lastReported":"2026-12-05T09:00:00Z"},
+  {"id":4,"area":"Itwari","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1535,"longitude":79.1055,"incidentCount":19,"crimeCategory":"theft","severity":"low","caseStatus":"closed","lastReported":"2026-12-01T09:00:00Z"},
+  {"id":5,"area":"Mankapur","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1785,"longitude":79.0675,"incidentCount":24,"crimeCategory":"fraud","severity":"medium","caseStatus":"investigation","lastReported":"2026-11-25T09:00:00Z"},
+  {"id":6,"area":"Manish Nagar","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1055,"longitude":79.0615,"incidentCount":16,"crimeCategory":"cybercrime","severity":"medium","caseStatus":"open","lastReported":"2026-11-18T09:00:00Z"},
+  {"id":7,"area":"Nandanvan","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1365,"longitude":79.1195,"incidentCount":31,"crimeCategory":"assault","severity":"critical","caseStatus":"pending","lastReported":"2026-10-30T09:00:00Z"},
+  {"id":8,"area":"Hingna Road","city":"Nagpur","district":"Nagpur","state":"Maharashtra","country":"India","latitude":21.1125,"longitude":79.0355,"incidentCount":12,"crimeCategory":"fraud","severity":"low","caseStatus":"closed","lastReported":"2026-10-03T09:00:00Z"}
+]

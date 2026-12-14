@@ -1,59 +1,15 @@
 <div class="dashboard-container">
-
-  <!-- PAGE HEADING -->
-  <div class="dashboard-heading">
-
-    <div>
-      <h1>Dashboard Overview</h1>
-
-      <p>
-        Crime intelligence and geographical hotspot monitoring
-      </p>
-    </div>
-
-    <div class="location-indicator">
-      <span class="location-dot"></span>
-      {{ selectedLocation }}
-    </div>
-
-  </div>
-
-  <!-- FILTER SECTION -->
   <section class="dashboard-section">
-
-    <app-dashboard-filters
-      (filtersApplied)="onFiltersApplied($event)"
-    />
-
+    <app-dashboard-filters />
   </section>
 
-  <!-- ROW 1: KPI CARDS -->
   <section class="dashboard-section">
-    <app-summary-cards
-      [cards]="summaryCards()"
-    />
-
+    <app-summary-cards [cards]="summaryCards()" />
   </section>
 
-  <!-- ROW 2: LEAFLET MAP - NEXT IMPLEMENTATION -->
   <section class="dashboard-section">
-      <app-crime-hotspot-map></app-crime-hotspot-map>
+    <app-crime-hotspot-map
+      (visibleHotspotsChange)="onVisibleHotspotsChange($event)"
+    ></app-crime-hotspot-map>
   </section>
-
-  <!-- ROW 3: RESERVED -->
-  <section class="dashboard-section">
-
-    <div class="section-heading">
-      <div>
-        <h2>Additional Analytics</h2>
-        <p>More crime statistics and investigation insights</p>
-      </div>
-    </div>
-
-    <div class="statistics-placeholder">
-      Statistics section will be developed in the next phase.
-    </div>
-
-  </section>
-
 </div>

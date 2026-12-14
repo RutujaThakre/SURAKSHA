@@ -1,13 +1,9 @@
-
 <mat-toolbar class="app-header">
-
-  <!-- LEFT: APPLICATION BRAND -->
   <div class="header-brand">
-
     <button
       mat-icon-button
       class="menu-toggle"
-      aria-label="Toggle navigation menu"
+      [attr.aria-label]="'Toggle navigation menu' | tr"
       matTooltip="Toggle navigation"
       (click)="menuToggle.emit()"
     >
@@ -18,29 +14,32 @@
       <mat-icon>shield</mat-icon>
     </div>
 
-    <span class="brand-name">
-      <div>SURAKSHA</div>
-      <!-- <div>Geospatial Crime Surveillance & Intelligence</div> -->
-    </span>
+    <span class="brand-name">{{ 'SURAKSHA' | tr }}</span>
   </div>
 
-  <!-- CENTRE: CURRENT FEATURE -->
   <div class="header-page-title">
-    <span>{{ pageTitle() }}</span>
+    <span>{{ pageTitle() | tr }}</span>
   </div>
 
-  <!-- RIGHT: USER PREFERENCES -->
   <div class="header-actions">
-
+    <ng-select
+      class="language-select"
+      [items]="i18n.choices"
+      bindLabel="label"
+      bindValue="id"
+      [clearable]="false"
+      [searchable]="false"
+      [ngModel]="i18n.language()"
+      (ngModelChange)="i18n.setLanguage($event)"
+      [attr.aria-label]="'language' | tr"
+    />
     <!-- THEME -->
     <button
       mat-icon-button
-      [attr.aria-label]="preferences.theme() === 'light'
-        ? 'Switch to dark theme'
-        : 'Switch to light theme'"
-      [matTooltip]="preferences.theme() === 'light'
-        ? 'Dark theme'
-        : 'Light theme'"
+      [attr.aria-label]="
+        preferences.theme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+      "
+      [matTooltip]="preferences.theme() === 'light' ? 'Dark theme' : 'Light theme'"
       (click)="preferences.toggleTheme()"
     >
       <mat-icon>
@@ -52,14 +51,14 @@
     <button
       mat-icon-button
       [matMenuTriggerFor]="accessibilityMenu"
-      aria-label="Accessibility settings"
+      [attr.aria-label]="'accessibility' | tr"
       matTooltip="Accessibility"
     >
       <mat-icon>accessibility_new</mat-icon>
     </button>
 
     <mat-menu #accessibilityMenu="matMenu">
-      <div class="menu-heading">Accessibility settings</div>
+      <div class="menu-heading">{{ 'accessibility' | tr }}</div>
 
       <button
         mat-menu-item
@@ -68,7 +67,7 @@
       >
         <mat-icon>format_size</mat-icon>
         <span>
-          {{ preferences.largeText() ? 'Normal text size' : 'Larger text' }}
+          {{ (preferences.largeText() ? 'normalText' : 'largerText') | tr }}
         </span>
       </button>
 
@@ -79,7 +78,7 @@
       >
         <mat-icon>contrast</mat-icon>
         <span>
-          {{ preferences.highContrast() ? 'Normal contrast' : 'High contrast' }}
+          {{ (preferences.highContrast() ? 'normalContrast' : 'highContrast') | tr }}
         </span>
       </button>
 
@@ -90,47 +89,30 @@
       >
         <mat-icon>motion_photos_off</mat-icon>
         <span>
-          {{ preferences.reducedMotion() ? 'Enable motion' : 'Reduce motion' }}
+          {{ (preferences.reducedMotion() ? 'enableMotion' : 'reduceMotion') | tr }}
         </span>
       </button>
     </mat-menu>
 
-    <!-- LANGUAGE -->
-    <mat-select
-      class="language-select"
-      [value]="preferences.language()"
-      (selectionChange)="onLanguageChange($event.value)"
-      aria-label="Select application language"
-    >
-      <mat-option value="en">EN</mat-option>
-      <mat-option value="hi">हिन्दी</mat-option>
-      <mat-option value="mr">मराठी</mat-option>
-    </mat-select>
-
-    <!-- USER PROFILE -->
     <button
-      mat-button
-      class="profile-button"
+      class="user-profile"
+      type="button"
       [matMenuTriggerFor]="profileMenu"
-      aria-label="Open user profile menu"
+      [attr.aria-label]="'user' | tr"
     >
-      <span class="profile-avatar" aria-hidden="true">DI</span>
-
-      <span class="profile-info">
-        <span class="profile-name">Demo Investigator</span>
-        <span class="profile-role">Investigator</span>
-      </span>
-
-      <mat-icon>expand_more</mat-icon>
+      <span class="user-avatar" aria-hidden="true">D</span
+      ><span class="user-name">{{ auth.session()?.displayName ?? ('user' | tr) }}</span>
     </button>
-
     <mat-menu #profileMenu="matMenu">
-      <div class="profile-menu-info">
-        <strong>Demo Investigator</strong>
-        <span>investigator&#64;crimetrack.demo</span>
-        <small>Investigator</small>
+      <div class="profile-menu" aria-label="Demo user profile">
+        <span class="user-avatar large" aria-hidden="true">D</span>
+        <strong>{{ auth.session()?.displayName ?? ('user' | tr) }}</strong>
+        <span>{{ 'demoAccount' | tr }}</span>
       </div>
+      <button mat-menu-item type="button" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>{{ 'signOut' | tr }}</span>
+      </button>
     </mat-menu>
-
   </div>
 </mat-toolbar>

@@ -1,89 +1,139 @@
-
 @use '@angular/material' as mat;
 @import 'leaflet/dist/leaflet.css';
 @import 'leaflet.markercluster/dist/MarkerCluster.css';
 @import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+@import '@ng-select/ng-select/themes/default.theme.css';
 
 html {
   height: 100%;
 
-  @include mat.theme((
-    color: (
-      theme-type: light,
-      primary: mat.$azure-palette,
-      tertiary:  mat.$blue-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: -2,
+    )
+  );
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  @include mat.theme((
-    color: (
-      theme-type: dark,
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-  ));
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+    )
+  );
 }
-
 
 :root {
   /* Brand colours */
-  --ct-saffron: #FF9933;
-  --ct-green: #138808;
-  --ct-navy: #000080;
+  --ct-saffron: #b85c00;
+  --ct-green: #176b3a;
+  --ct-nav-active: #17365d;
+  --ct-tricolor-header: linear-gradient(
+    100deg,
+    rgba(255, 153, 51, 0.15),
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(19, 136, 8, 0.13)
+  );
 
   /* Application surfaces */
-  --ct-background: #FFFFFF;
-  --ct-surface: #FFFFFF;
-  --ct-sidebar: #FFFFFF;
+  --ct-background: #ffffff;
+  --ct-surface: #ffffff;
+  --ct-sidebar: #f8fafc;
+  --ct-sidebar-text: #334155;
 
   /* Text */
   --ct-text-primary: #253247;
-  --ct-text-secondary: #64748B;
-  --ct-text-muted: #94A3B8;
+  --ct-text-secondary: #64748b;
+  --ct-text-muted: #94a3b8;
 
   /* Borders */
-  --ct-border: #EAEAEA;
+  --ct-border: #eaeaea;
 
   /* Semantic colours */
-  --ct-primary: #000080;
+  --ct-primary: #17365d;
+  --ct-primary-contrast: #ffffff;
   --ct-success: #138808;
-  --ct-warning: #B45309;
-  --ct-danger: #DC2626;
+  --ct-warning: #b45309;
+  --ct-danger: #dc2626;
 
   /* Layout */
   --ct-sidebar-width: 240px;
   --ct-header-height: 64px;
 
   /* Effects */
-  --ct-radius-md: 8px;
-  --ct-radius-lg: 12px;
-  --ct-shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+  --ct-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --ng-select-border: var(--ct-border);
+  --ng-select-border-radius: 8px;
+  --ng-select-border-hover: var(--ct-primary);
+  --ng-select-border-dark: var(--ct-primary);
+  --ng-select-border-light: var(--ct-border);
+  --ng-select-border-lighter: var(--ct-border);
+  --ng-select-bg: var(--ct-surface);
+  --ng-select-dropdown-bg: var(--ct-surface);
+  --ng-select-dropdown-border: var(--ct-border);
+  --ng-select-dropdown-option-bg: var(--ct-surface);
+  --ng-select-dropdown-option-text: var(--ct-text-primary);
+  --ng-select-selected: color-mix(in srgb, var(--ct-primary) 18%, var(--ct-surface));
+  --ng-select-selected-hover: color-mix(in srgb, var(--ct-primary) 26%, var(--ct-surface));
+  --ng-select-selected-border: var(--ct-primary);
+  --ng-select-selected-text: var(--ct-text-primary);
+  --ng-select-marked: color-mix(in srgb, var(--ct-primary) 12%, var(--ct-surface));
+  --ng-select-marked-text: var(--ct-text-primary);
+  --ng-select-input-text: var(--ct-text-primary);
+  --ng-select-arrow: var(--ct-text-secondary);
+  --ng-select-arrow-hover: var(--ct-text-primary);
+  --ng-select-arrow-active: var(--ct-primary);
+  --ng-select-highlight: color-mix(in srgb, var(--ct-primary) 12%, var(--ct-surface));
+  --ng-select-primary-text: var(--ct-text-primary);
+  --ng-select-disabled-bg: var(--ct-background);
+  --ng-select-disabled-text: var(--ct-background);
+  --ng-select-placeholder: var(--ct-text-secondary);
+  --ng-select-value-text: var(--ct-text-primary);
 }
 
 html,
 body {
-  background: #FFFFFF;
+  background: var(--ct-background);
   color: var(--ct-text-primary);
 }
 
 /* Dark theme application tokens */
 html[data-theme='dark'] {
-  --ct-sidebar: #101F33;
-  --ct-sidebar-dark: #0B1727;
+  --ct-saffron: #f5b34c;
+  --ct-green: #61c58b;
+  --ct-nav-active: #213b5a;
+  --ct-tricolor-header: linear-gradient(
+    100deg,
+    rgba(255, 153, 51, 0.12),
+    rgba(31, 41, 55, 0.5) 50%,
+    rgba(19, 136, 8, 0.12)
+  );
+  --ct-sidebar-text: #e1eaf4;
+  --ct-sidebar: #101f33;
 
   --ct-background: #111827;
-  --ct-surface: #1F2937;
+  --ct-surface: #1f2937;
   --ct-border: #374151;
 
-  --ct-text-primary: #F3F4F6;
-  --ct-text-secondary: #CBD5E1;
-  --ct-text-muted: #9CA3AF;
+  --ct-text-primary: #f3f4f6;
+  --ct-text-secondary: #cbd5e1;
+  --ct-text-muted: #9ca3af;
+  --ct-primary: #9bc3f4;
+  --ct-primary-contrast: #102033;
+  --ct-success: #63c58b;
+  --ct-warning: #f2b84b;
+  --ct-danger: #f87171;
 
   --ct-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
@@ -103,7 +153,7 @@ body {
   background: var(--ct-background);
   color: var(--ct-text-primary);
   font-family: Roboto, Arial, sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -127,17 +177,39 @@ html.a11y-large-text {
 
 /* High contrast preference */
 html.a11y-high-contrast {
+  --ct-saffron: #7a3e00;
+  --ct-green: #006b2d;
+  --ct-background: #ffffff;
+  --ct-surface: #ffffff;
+  --ct-sidebar: #ffffff;
+  --ct-sidebar-text: #000000;
   --ct-text-primary: #000000;
   --ct-text-secondary: #202020;
-  --ct-border: #555555;
-  --ct-primary: #005FCC;
+  --ct-text-muted: #333333;
+  --ct-border: #333333;
+  --ct-primary: #005fcc;
+  --ct-primary-contrast: #ffffff;
+  --ct-success: #006b2d;
+  --ct-warning: #7a3e00;
+  --ct-danger: #b00020;
 }
 
 html[data-theme='dark'].a11y-high-contrast {
-  --ct-text-primary: #FFFFFF;
-  --ct-text-secondary: #FFFFFF;
-  --ct-border: #FFFFFF;
-  --ct-primary: #8FC5FF;
+  --ct-saffron: #ffd37a;
+  --ct-green: #7be0a3;
+  --ct-background: #000000;
+  --ct-surface: #000000;
+  --ct-sidebar: #000000;
+  --ct-sidebar-text: #ffffff;
+  --ct-text-primary: #ffffff;
+  --ct-text-secondary: #ffffff;
+  --ct-text-muted: #ffffff;
+  --ct-border: #ffffff;
+  --ct-primary: #8fc5ff;
+  --ct-primary-contrast: #000000;
+  --ct-success: #7be0a3;
+  --ct-warning: #ffd37a;
+  --ct-danger: #ff8e9b;
 }
 
 /* Reduced motion preference */
@@ -167,16 +239,71 @@ html.a11y-reduced-motion *::after {
   top: 12px;
 }
 
-/* Material surfaces */
-.mat-mdc-menu-panel,
-.mat-mdc-select-panel {
-  background: var(--ct-surface) !important;
+/* ng-select shared theme tokens */
+.ng-select .ng-select-container {
+  min-height: 40px;
+  background: var(--ct-surface);
+  border-color: var(--ct-border);
   color: var(--ct-text-primary);
 }
+.ng-dropdown-panel {
+  background: var(--ng-select-dropdown-bg);
+  border-color: var(--ct-border);
+  color: var(--ct-text-primary);
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  background: var(--ng-select-dropdown-option-bg);
+  color: var(--ng-select-dropdown-option-text);
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background: var(--ng-select-marked);
+  color: var(--ng-select-marked-text);
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+  background: var(--ng-select-selected);
+  color: var(--ng-select-selected-text);
+}
+.ng-select.ng-select-disabled > .ng-select-container {
+  color: var(--ct-text-secondary);
+  background: var(--ct-background);
+  opacity: 0.75;
+}
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  border-color: var(--ct-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ct-primary) 24%, transparent);
+}
 
+/* Material surfaces */
 /* Responsive */
 @media (max-width: 768px) {
   :root {
     --ct-sidebar-width: 280px;
   }
+}
+
+html[data-theme='dark'] .leaflet-bar a,
+html[data-theme='dark'] .leaflet-control-layers,
+html[data-theme='dark'] .leaflet-popup-content-wrapper,
+html[data-theme='dark'] .leaflet-popup-tip {
+  background: var(--ct-surface);
+  color: var(--ct-text-primary);
+  border-color: var(--ct-border);
+}
+
+html[data-theme='dark'] .leaflet-bar a {
+  border-bottom-color: var(--ct-border);
+}
+
+html[data-theme='dark'] .marker-cluster-small,
+html[data-theme='dark'] .marker-cluster-medium,
+html[data-theme='dark'] .marker-cluster-large {
+  background-color: color-mix(in srgb, var(--ct-primary) 35%, transparent);
+}
+
+html[data-theme='dark'] .marker-cluster-small div,
+html[data-theme='dark'] .marker-cluster-medium div,
+html[data-theme='dark'] .marker-cluster-large div {
+  background-color: color-mix(in srgb, var(--ct-primary) 68%, var(--ct-surface));
+  color: var(--ct-primary-contrast);
 }

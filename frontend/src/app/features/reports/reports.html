@@ -1,1 +1,79 @@
-<p>reports works!</p>
+<section class="reports-page">
+  <header class="page-heading">
+    <div>
+      <h1>{{ 'reports' | tr }}</h1>
+      <p>{{ 'reportsIntro' | tr }}</p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="state-card" role="status">{{ 'loading' | tr }}</p>
+  } @else if (failed()) {
+    <div class="state-card error" role="alert">
+      <p>{{ 'reportsLoadError' | tr }}</p>
+      <button mat-flat-button type="button" (click)="load()">{{ 'retry' | tr }}</button>
+    </div>
+  }
+
+  <div class="chart-grid">
+    <article class="chart-card">
+      <h2>{{ 'chartHotspotsTitle' | tr }}</h2>
+      @if (reportData()?.hotspots === null) {
+        <p class="chart-unavailable">{{ (loading() ? 'loading' : 'unavailable') | tr }}</p>
+      }
+      <div
+        #hotspotsChart
+        class="chart-host"
+        [hidden]="reportData()?.hotspots === null"
+        role="img"
+        [attr.aria-label]="'chartHotspotsTitle' | tr"
+      ></div>
+      <p>{{ 'chartHotspotsDescription' | tr }}</p>
+    </article>
+
+    <article class="chart-card">
+      <h2>{{ 'chartSeverityTitle' | tr }}</h2>
+      @if (reportData()?.hotspots === null) {
+        <p class="chart-unavailable">{{ (loading() ? 'loading' : 'unavailable') | tr }}</p>
+      }
+      <div
+        #severityChart
+        class="chart-host"
+        [hidden]="reportData()?.hotspots === null"
+        role="img"
+        [attr.aria-label]="'chartSeverityTitle' | tr"
+      ></div>
+      <p>{{ 'chartSeverityDescription' | tr }}</p>
+    </article>
+
+    <article class="chart-card">
+      <h2>{{ 'chartCasesTitle' | tr }}</h2>
+      @if (reportData()?.cases === null) {
+        <p class="chart-unavailable">{{ (loading() ? 'loading' : 'unavailable') | tr }}</p>
+      }
+      <div
+        #casesChart
+        class="chart-host"
+        [hidden]="reportData()?.cases === null"
+        role="img"
+        [attr.aria-label]="'chartCasesTitle' | tr"
+      ></div>
+      <p>{{ 'chartCasesDescription' | tr }}</p>
+    </article>
+
+    <article class="chart-card">
+      <h2>{{ 'chartObservationsTitle' | tr }}</h2>
+      @if (reportData()?.observations === null) {
+        <p class="chart-unavailable">{{ (loading() ? 'loading' : 'unavailable') | tr }}</p>
+      }
+      <div
+        #observationsChart
+        class="chart-host"
+        [hidden]="reportData()?.observations === null"
+        role="img"
+        [attr.aria-label]="'chartObservationsTitle' | tr"
+      ></div>
+      <p>{{ 'chartObservationsDescription' | tr }}</p>
+    </article>
+  </div>
+</section>

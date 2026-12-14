@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.reports-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--ct-header-height) - 7rem);
+  min-height: 0;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  flex: 0 0 auto;
+  margin-bottom: 0.75rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: var(--ct-text-primary);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.page-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--ct-text-secondary);
+}
+
+.chart-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ct-border);
+  border-radius: 0.75rem;
+  background: var(--ct-surface);
+}
+
+.chart-card h2 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--ct-text-primary);
+  font-size: 0.875rem;
+}
+
+.chart-host {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.chart-card p {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--ct-text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
+.chart-card .chart-unavailable {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--ct-text-secondary);
+  text-align: center;
+}
+
+.state-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ct-border);
+  border-radius: 0.625rem;
+  background: var(--ct-surface);
+  color: var(--ct-text-primary);
+  text-align: center;
+}
+
+.state-card.error {
+  justify-content: space-between;
+  border-color: var(--ct-danger);
+}
+
+.state-card p {
+  margin: 0;
+}
+
+@media (max-width: 56.25rem) {
+  .reports-page {
+    height: auto;
+  }
+
+  .chart-grid {
+    flex: none;
+    grid-template: none / minmax(0, 1fr);
+  }
+
+  .chart-card {
+    min-height: 20rem;
+  }
+
+  .chart-host {
+    min-height: 16rem;
+  }
+}

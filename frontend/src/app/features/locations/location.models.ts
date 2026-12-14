@@ -36,8 +36,14 @@ export interface InvestigationCase {
 export function isValidPoint(point: GeoPoint | null): point is GeoPoint {
   if (!point || point.type !== 'Point' || !Array.isArray(point.coordinates)) return false;
   const [longitude, latitude] = point.coordinates;
-  return Number.isFinite(longitude) && Number.isFinite(latitude) &&
-    longitude >= -180 && longitude <= 180 && latitude >= -90 && latitude <= 90;
+  return (
+    Number.isFinite(longitude) &&
+    Number.isFinite(latitude) &&
+    longitude >= -180 &&
+    longitude <= 180 &&
+    latitude >= -90 &&
+    latitude <= 90
+  );
 }
 
 export function toLeafletPoint(point: GeoPoint): [number, number] {

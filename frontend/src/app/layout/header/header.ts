@@ -1,14 +1,7 @@
-import {
-  Component,
-  DestroyRef,
-  EventEmitter,
-  Output,
-  inject,
-  signal
-} from '@angular/core';
+import { Component, DestroyRef, EventEmitter, Output, inject, signal } from '@angular/core';
 
-import { CommonModule } from '@angular/common';
-import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { Title } from '@angular/platform-browser';
+import { Router, NavigationEnd } from '@angular/router';
 import { filter, startWith } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -16,18 +9,24 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { AppLanguage, Theme } from '../../core/services/theme';
+import { Theme } from '../../core/services/theme';
+import { I18n } from '../../core/services/i18n';
+import { NgSelectComponent } from '@ng-select/ng-select';
+import { TranslatePipe } from '../../core/services/translate.pipe';
+import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
-  imports: [CommonModule,
+  imports: [
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
-    MatSelectModule,
-    MatTooltipModule
+    MatTooltipModule,
+    NgSelectComponent,
+    TranslatePipe,
+    FormsModule,
   ],
   selector: 'app-header',
   styleUrl: './header.scss',
@@ -37,19 +36,26 @@ export class Header {
   @Output() menuToggle = new EventEmitter<void>();
 
   readonly preferences = inject(Theme);
+  readonly i18n = inject(I18n);
+  readonly auth = inject(AuthService);
 
   readonly pageTitle = signal('Dashboard');
 
   private readonly router = inject(Router);
-  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly title = inject(Title);
   private readonly destroyRef = inject(DestroyRef);
+
+  logout(): void {
+    this.auth.logout();
+    void this.router.navigate(['/login']);
+  }
 
   constructor() {
     this.router.events
       .pipe(
-        filter(event => event instanceof NavigationEnd),
+        filter((event) => event instanceof NavigationEnd),
         startWith(null),
-        takeUntilDestroyed(this.destroyRef)
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => {
         let route = this.router.routerState.root;
@@ -58,13 +64,9 @@ export class Header {
           route = route.firstChild;
         }
 
-        this.pageTitle.set(
-          route.snapshot.data['title'] ?? 'Dashboard'
-        );
+        const title = route.snapshot.data['title'] ?? 'Dashboard';
+        this.pageTitle.set(title);
+        this.title.setTitle(`${this.i18n.text(title)} | SURAKSHA`);
       });
-  }
-
-  onLanguageChange(language: AppLanguage): void {
-    this.preferences.setLanguage(language);
   }
 }

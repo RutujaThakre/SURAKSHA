@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+.location-card {
+  border-color: var(--ct-border);
+  background: var(--ct-surface);
+  color: var(--ct-text-primary);
+}
+.location-card mat-card-title {
+  color: var(--ct-text-primary);
+  font-size: 1.05rem;
+}
+.location-card mat-card-subtitle {
+  color: var(--ct-text-secondary);
+}
+.observation-label {
+  margin: 18px 0 8px;
+  color: var(--ct-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 560px;
+  background: transparent;
+}
+th {
+  color: var(--ct-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+td {
+  color: var(--ct-text-primary);
+}
+.empty-location {
+  margin: 18px 0 4px;
+  color: var(--ct-text-secondary);
+}
+@media (max-width: 600px) {
+  :host {
+    width: 100%;
+  }
+  table {
+    min-width: 520px;
+  }
+}

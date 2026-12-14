@@ -1,92 +1,59 @@
-
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-
-  // Default redirect
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login').then((m) => m.Login),
+    data: { title: 'Login' },
+  },
   {
     path: '',
     redirectTo: 'dashboard',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
-
   // Main application layout
   {
     path: '',
-    loadComponent: () =>
-      import('./layout/main-layout/main-layout')
-        .then(m => m.MainLayout),
-
+    loadComponent: () => import('./layout/main-layout/main-layout').then((m) => m.MainLayout),
+    canActivate: [authGuard],
     children: [
-
-      // Dashboard
       {
         path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/dashboard')
-            .then(m => m.Dashboard),
+        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
         data: {
-          title: 'Dashboard'
-        }
+          title: 'dashboard',
+        },
       },
-
       // Criminal Directory
       {
         path: 'criminals',
-        loadComponent: () =>
-          import('./features/criminals/criminals')
-            .then(m => m.Criminals),
+        loadComponent: () => import('./features/criminals/criminals').then((m) => m.Criminals),
         data: {
-          title: 'Criminal Directory'
-        }
+          title: 'profiles',
+        },
       },
-
-      // Case Management
-      {
-        path: 'cases',
-        loadComponent: () =>
-          import('./features/cases/cases')
-            .then(m => m.Cases),
-        data: {
-          title: 'Case Management'
-        }
-      },
-
       // Location Intelligence
       {
         path: 'locations',
-        loadComponent: () =>
-          import('./features/locations/locations')
-            .then(m => m.Locations),
+        loadComponent: () => import('./features/locations/locations').then((m) => m.Locations),
         data: {
-          title: 'Location Intelligence'
-        }
+          title: 'locations',
+        },
       },
-
-      {
-        path: 'profiles/:profileId/location-history',
-        loadComponent: () =>
-          import('./features/locations/profile-location-history')
-            .then(m => m.ProfileLocationHistory),
-        data: { title: 'Profile Location History' }
-      },
-
       // Reports & Analytics
       {
         path: 'reports',
-        loadComponent: () =>
-          import('./features/reports/reports')
-            .then(m => m.Reports),
+        loadComponent: () => import('./features/reports/reports').then((m) => m.Reports),
         data: {
-          title: 'Reports & Analytics'
-        }
-      }
-    ]
+          title: 'reports',
+        },
+      },
+      {
+        path: '**',
+        loadComponent: () => import('./layout/not-found/not-found').then((m) => m.NotFound),
+        data: { title: 'Page not found' },
+      },
+    ],
   },
-
-  // Unknown routes
-  {
-    path: '**',
-    redirectTo: 'dashboard'
-  }
 ];

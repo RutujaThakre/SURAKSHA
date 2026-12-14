@@ -1,11 +1,10 @@
-
 :host {
   display: block;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .app-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--ct-background);
 }
 
@@ -25,7 +24,7 @@
 .page-content {
   flex: 1;
   min-width: 0;
-  padding: 24px;
+  padding: clamp(12px, 1.5vw, 24px);
   outline-offset: -3px;
 }
 

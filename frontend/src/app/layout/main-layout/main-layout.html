@@ -1,8 +1,5 @@
-<a class="skip-link" href="#main-content">
-  Skip to main content
-</a>
+<a class="skip-link" href="#main-content"> Skip to main content </a>
 <mat-sidenav-container class="app-shell">
-
   <mat-sidenav
     #drawer
     class="app-sidenav"
@@ -11,23 +8,20 @@
     (openedChange)="drawerOpened.set($event)"
     [autoFocus]="false"
   >
-    <app-sidenav
-      (navigate)="closeDrawerOnMobile()"
-    />
+    <app-sidenav (navigate)="closeDrawerOnMobile()" />
   </mat-sidenav>
-
   <mat-sidenav-content class="app-main">
-
-    <app-header
-      (menuToggle)="toggleDrawer(drawer)"
-    />
-
-    <main class="page-content" id="main-content" tabindex="-1">
+    <app-header (menuToggle)="toggleDrawer(drawer)" />
+    <main
+      #mainContent
+      class="page-content"
+      id="main-content"
+      tabindex="-1"
+      aria-label="Page content"
+    >
       <router-outlet />
     </main>
 
     <app-footer />
-
   </mat-sidenav-content>
-
 </mat-sidenav-container>

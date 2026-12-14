@@ -1,202 +1,85 @@
 import {
   AfterViewInit,
   Component,
+  DestroyRef,
+  EventEmitter,
   effect,
   ElementRef,
-  inject,
+  EffectRef,
+  HostListener,
+  Inject,
   OnDestroy,
+  Output,
   PLATFORM_ID,
   signal,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import * as L from 'leaflet';
-import 'leaflet.heat';
+import {
+  HeatLayer as PluginHeatLayer,
+  type HeatLatLng,
+  type HeatLayerOptions as PluginHeatLayerOptions,
+} from 'leaflet.heat';
 import 'leaflet.markercluster';
 
 import { GlobalFilter } from '../../../../core/services/global-filter';
-import { DashboardFilters } from '../../../../core/models/global-filter.model';
-
-interface Hotspot {
-  id: number;
-  area: string;
-  city: string;
-  district: string;
-  state: string;
-  country: string;
-  latitude: number;
-  longitude: number;
-  incidentCount: number;
-  crimeCategory: string;
-  severity: string;
-  caseStatus: string;
-  lastReported: Date;
-}
-
-function daysAgo(days: number): Date {
-  const date = new Date();
-  date.setDate(date.getDate() - days);
-  return date;
-}
-
-/**
- * Demonstration data only.
- * Coordinates are approximate display points, not real incident locations.
- */
-const MOCK_HOTSPOTS: Hotspot[] = [
-  {
-    id: 1,
-    area: 'Sitabuldi',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1458,
-    longitude: 79.0882,
-    incidentCount: 42,
-    crimeCategory: 'theft',
-    severity: 'high',
-    caseStatus: 'investigation',
-    lastReported: daysAgo(2)
-  },
-  {
-    id: 2,
-    area: 'Dharampeth',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1375,
-    longitude: 79.0608,
-    incidentCount: 28,
-    crimeCategory: 'robbery',
-    severity: 'medium',
-    caseStatus: 'open',
-    lastReported: daysAgo(5)
-  },
-  {
-    id: 3,
-    area: 'Sadar',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1585,
-    longitude: 79.0825,
-    incidentCount: 35,
-    crimeCategory: 'assault',
-    severity: 'high',
-    caseStatus: 'pending',
-    lastReported: daysAgo(8)
-  },
-  {
-    id: 4,
-    area: 'Itwari',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1535,
-    longitude: 79.1055,
-    incidentCount: 19,
-    crimeCategory: 'theft',
-    severity: 'low',
-    caseStatus: 'closed',
-    lastReported: daysAgo(12)
-  },
-  {
-    id: 5,
-    area: 'Mankapur',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1785,
-    longitude: 79.0675,
-    incidentCount: 24,
-    crimeCategory: 'fraud',
-    severity: 'medium',
-    caseStatus: 'investigation',
-    lastReported: daysAgo(18)
-  },
-  {
-    id: 6,
-    area: 'Manish Nagar',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1055,
-    longitude: 79.0615,
-    incidentCount: 16,
-    crimeCategory: 'cybercrime',
-    severity: 'medium',
-    caseStatus: 'open',
-    lastReported: daysAgo(25)
-  },
-  {
-    id: 7,
-    area: 'Nandanvan',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1365,
-    longitude: 79.1195,
-    incidentCount: 31,
-    crimeCategory: 'assault',
-    severity: 'critical',
-    caseStatus: 'pending',
-    lastReported: daysAgo(38)
-  },
-  {
-    id: 8,
-    area: 'Hingna Road',
-    city: 'Nagpur',
-    district: 'Nagpur',
-    state: 'Maharashtra',
-    country: 'India',
-    latitude: 21.1125,
-    longitude: 79.0355,
-    incidentCount: 12,
-    crimeCategory: 'fraud',
-    severity: 'low',
-    caseStatus: 'closed',
-    lastReported: daysAgo(65)
-  }
-];
+import { DashboardFilter } from '../../../../core/models/global-filter.model';
+import { Hotspot } from '../../models/hotspot.model';
+import { Theme } from '../../../../core/services/theme';
+import { TranslatePipe } from '../../../../core/services/translate.pipe';
 
 @Component({
-  imports: [
-    CommonModule
-  ],
+  imports: [TranslatePipe],
   selector: 'app-crime-hotspot-map',
   styleUrl: './crime-hotspot-map.scss',
   templateUrl: './crime-hotspot-map.html',
 })
 export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
+  @Output() visibleHotspotsChange = new EventEmitter<Hotspot[]>();
+  @ViewChild('mapCard')
+  private mapCard!: ElementRef<HTMLElement>;
   @ViewChild('mapContainer')
   private mapContainer!: ElementRef<HTMLDivElement>;
 
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly globalFilterService = inject(GlobalFilter);
-
   private map?: L.Map;
-  private heatLayer?: L.HeatLayer;
+  private tileLayer?: L.TileLayer;
+  private resizeObserver?: ResizeObserver;
+  private heatLayer?: L.Layer;
   private markerCluster?: L.MarkerClusterGroup;
   private layerControl?: L.Control.Layers;
 
+  readonly tileUnavailable = signal(false);
+  readonly isFullscreen = signal(false);
+  readonly fullscreenError = signal(false);
+  readonly dataLoading = signal(true);
+  readonly dataError = signal(false);
   readonly visibleHotspots = signal<Hotspot[]>([]);
-  readonly totalIncidents = signal(0);
+  private readonly hotspots = signal<Hotspot[]>([]);
+  private readonly hasData = signal(false);
+  private readonly filtersEffect: EffectRef;
 
-  private readonly filtersEffect = effect(() => {
-    const filters = this.globalFilterService.appliedFilters();
+  constructor(
+    @Inject(PLATFORM_ID) private readonly platformId: object,
+    private readonly http: HttpClient,
+    private readonly globalFilterService: GlobalFilter,
+    private readonly theme: Theme,
+    private readonly destroyRef: DestroyRef,
+  ) {
+    this.filtersEffect = effect(() => {
+      const filters = this.globalFilterService.appliedFilters();
+      const hasData = this.hasData();
+      this.theme.theme();
+      this.theme.highContrast();
 
-    if (this.map) {
-      this.updateMapLayers(filters);
-    }
-  });
+      if (this.map && hasData) {
+        this.updateMapLayers(filters);
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -204,10 +87,54 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
     }
 
     this.initializeMap();
-    this.updateMapLayers(this.globalFilterService.appliedFilters());
+    this.loadHotspots();
 
     // Ensure Leaflet calculates the correct dimensions after layout.
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.map?.invalidateSize({ pan: false }));
+      this.resizeObserver.observe(this.mapContainer.nativeElement);
+    }
     requestAnimationFrame(() => this.map?.invalidateSize());
+  }
+
+  loadHotspots(): void {
+    this.dataLoading.set(true);
+    this.dataError.set(false);
+    this.http
+      .get<Hotspot[]>('/mock-data/hotspots.json')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (hotspots) => {
+          this.hotspots.set(hotspots);
+          this.hasData.set(true);
+          this.dataLoading.set(false);
+        },
+        error: () => {
+          this.dataError.set(true);
+          this.dataLoading.set(false);
+        },
+      });
+  }
+
+  toggleFullscreen(): void {
+    this.fullscreenError.set(false);
+    const element = this.mapCard.nativeElement;
+    const request =
+      document.fullscreenElement === element
+        ? document.exitFullscreen?.()
+        : element.requestFullscreen?.();
+
+    if (request) {
+      void request.catch(() => this.fullscreenError.set(true));
+    } else {
+      this.fullscreenError.set(true);
+    }
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    this.isFullscreen.set(document.fullscreenElement === this.mapCard.nativeElement);
+    requestAnimationFrame(() => this.map?.invalidateSize({ pan: false }));
   }
 
   private initializeMap(): void {
@@ -221,108 +148,116 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
       zoom: 12,
       minZoom: 5,
       maxZoom: 18,
-      zoomControl: true
+      zoomControl: true,
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    this.tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(this.map);
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    });
+    this.tileLayer.on('tileerror', () => this.tileUnavailable.set(true));
+    this.tileLayer.on('tileload', () => this.tileUnavailable.set(false));
+    this.tileLayer.addTo(this.map);
   }
 
-  private updateMapLayers(filters: DashboardFilters): void {
+  private updateMapLayers(filters: DashboardFilter): void {
     if (!this.map) {
       return;
     }
 
     // Remove previous layers before applying the new filter state.
-    if (this.heatLayer) {
-      this.map.removeLayer(this.heatLayer);
-    }
-
-    if (this.markerCluster) {
-      this.map.removeLayer(this.markerCluster);
-    }
-
-    if (this.layerControl) {
-      this.map.removeControl(this.layerControl);
-    }
+    this.clearMapLayers();
 
     const filteredHotspots = this.filterHotspots(filters);
 
     this.visibleHotspots.set(filteredHotspots);
+    this.visibleHotspotsChange.emit(filteredHotspots);
 
-    this.totalIncidents.set(
-      filteredHotspots.reduce(
-        (total, hotspot) => total + hotspot.incidentCount,
-        0
-      )
+    const heatPoints: HeatLatLng[] = filteredHotspots.map(
+      (hotspot) =>
+        [hotspot.latitude, hotspot.longitude, Math.min(hotspot.incidentCount / 50, 1)] as [
+          number,
+          number,
+          number,
+        ],
     );
 
-    const heatPoints: L.HeatLatLngTuple[] = filteredHotspots.map(
-      hotspot => [
-        hotspot.latitude,
-        hotspot.longitude,
-        Math.min(hotspot.incidentCount / 50, 1)
-      ]
-    );
-
-    this.heatLayer = L.heatLayer(heatPoints, {
+    // leaflet.heat's class declaration targets a newer Leaflet type surface than
+    // this app's Leaflet 1.x runtime; the runtime layer API itself is compatible.
+    const HeatLayer = PluginHeatLayer as unknown as new (
+      points: HeatLatLng[],
+      options: PluginHeatLayerOptions,
+    ) => L.Layer;
+    const heatLayer = new HeatLayer(heatPoints, {
       radius: 32,
       blur: 22,
       maxZoom: 16,
       max: 1,
       minOpacity: 0.35,
       gradient: {
-        0.25: '#138808',
-        0.50: '#FF9933',
-        0.75: '#F97316',
-        1.00: '#DC2626'
-      }
+        0.25: this.themeColor('--ct-green'),
+        0.5: this.themeColor('--ct-saffron'),
+        0.75: this.themeColor('--ct-warning'),
+        1.0: this.themeColor('--ct-danger'),
+      },
     });
 
-    this.markerCluster = L.markerClusterGroup({
+    const markerCluster = L.markerClusterGroup({
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
       maxClusterRadius: 45,
-      disableClusteringAtZoom: 16
+      disableClusteringAtZoom: 16,
     });
 
-    filteredHotspots.forEach(hotspot => {
-      const marker = L.marker(
-        [hotspot.latitude, hotspot.longitude],
-        {
-          icon: this.createHotspotIcon(hotspot.severity)
-        }
-      );
-
-      marker.bindPopup(this.createPopupContent(hotspot), {
-        maxWidth: 250
+    filteredHotspots.forEach((hotspot) => {
+      const marker = L.marker([hotspot.latitude, hotspot.longitude], {
+        icon: this.createHotspotIcon(hotspot.severity),
       });
 
-      this.markerCluster!.addLayer(marker);
+      marker.bindPopup(this.createPopupContent(hotspot), {
+        maxWidth: 250,
+      });
+
+      markerCluster.addLayer(marker);
     });
 
     // Both layers are visible by default.
-    this.heatLayer.addTo(this.map);
-    this.markerCluster.addTo(this.map);
+    this.heatLayer = heatLayer;
+    this.markerCluster = markerCluster;
+    heatLayer.addTo(this.map);
+    markerCluster.addTo(this.map);
 
     // Let users switch either visualization on or off.
-    this.layerControl = L.control.layers(
-      {},
-      {
-        'Crime intensity': this.heatLayer,
-        'Hotspot markers': this.markerCluster
-      },
-      { collapsed: true }
-    ).addTo(this.map);
+    this.layerControl = L.control
+      .layers(
+        {},
+        {
+          'Crime intensity': heatLayer,
+          'Hotspot markers': markerCluster,
+        },
+        { collapsed: true },
+      )
+      .addTo(this.map);
   }
 
-  private filterHotspots(filters: DashboardFilters): Hotspot[] {
+  private clearMapLayers(): void {
+    if (!this.map) return;
+
+    if (this.heatLayer) {
+      this.map.removeLayer(this.heatLayer);
+    }
+    if (this.markerCluster) {
+      this.map.removeLayer(this.markerCluster);
+    }
+    if (this.layerControl) {
+      this.map.removeControl(this.layerControl);
+    }
+  }
+
+  private filterHotspots(filters: DashboardFilter): Hotspot[] {
     const now = new Date();
 
-    return MOCK_HOTSPOTS.filter(hotspot => {
+    return this.hotspots().filter((hotspot) => {
       const geographyMatches =
         this.matches(hotspot.country, filters.country) &&
         this.matches(hotspot.state, filters.state) &&
@@ -330,75 +265,55 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
         this.matches(hotspot.city, filters.city);
 
       const categoryMatches =
-        filters.crimeCategory === 'all' ||
-        hotspot.crimeCategory === filters.crimeCategory;
+        filters.crimeCategory === 'all' || hotspot.crimeCategory === filters.crimeCategory;
 
-      const severityMatches =
-        filters.severity === 'all' ||
-        hotspot.severity === filters.severity;
+      const severityMatches = filters.severity === 'all' || hotspot.severity === filters.severity;
 
       const statusMatches =
-        filters.caseStatus === 'all' ||
-        hotspot.caseStatus === filters.caseStatus;
+        filters.caseStatus === 'all' || hotspot.caseStatus === filters.caseStatus;
 
-      let dateMatches = true;
-
-      if (filters.dateRange !== 'all') {
-        const days = filters.dateRange === 'today'
-          ? 1
-          : Number(filters.dateRange);
-
-        if (Number.isFinite(days) && days > 0) {
-          const cutoff = new Date(now);
-          cutoff.setDate(cutoff.getDate() - days);
-
-          dateMatches = hotspot.lastReported >= cutoff;
-        }
-      }
-
-      return (
-        geographyMatches &&
-        categoryMatches &&
-        severityMatches &&
-        statusMatches &&
-        dateMatches
-      );
+      const dateMatches = this.matchesDateRange(hotspot, filters.dateRange, now.getTime());
+      return geographyMatches && categoryMatches && severityMatches && statusMatches && dateMatches;
     });
   }
 
+  private matchesDateRange(hotspot: Hotspot, range: string, now: number): boolean {
+    if (range === 'all') return true;
+
+    const days = range === 'today' ? 1 : Number(range);
+    if (!Number.isFinite(days) || days <= 0) return true;
+
+    const cutoff = now - days * 24 * 60 * 60 * 1000;
+    return Date.parse(hotspot.lastReported) >= cutoff;
+  }
+
   private matches(actual: string, selected: string): boolean {
-    return (
-      !selected ||
-      selected === 'all' ||
-      actual.toLowerCase() === selected.toLowerCase()
-    );
+    return !selected || selected === 'all' || actual.toLowerCase() === selected.toLowerCase();
   }
 
   private createHotspotIcon(severity: string): L.DivIcon {
     const colors: Record<string, string> = {
-      low: '#138808',
-      medium: '#FF9933',
-      high: '#F97316',
-      critical: '#DC2626'
+      low: 'var(--ct-green)',
+      medium: 'var(--ct-saffron)',
+      high: 'var(--ct-warning)',
+      critical: 'var(--ct-danger)',
     };
 
-    const color = colors[severity] ?? '#000080';
+    const color = colors[severity] ?? 'var(--ct-primary)';
 
+    const dot = document.createElement('span');
+    dot.style.display = 'block';
+    dot.style.width = '16px';
+    dot.style.height = '16px';
+    dot.style.borderRadius = '50%';
+    dot.style.background = color;
+    dot.style.border = '2px solid #fff';
+    dot.style.boxShadow = '0 1px 5px rgba(0,0,0,.35)';
     return L.divIcon({
       className: '',
-      html: `
-        <span style="
-          display:block;
-          width:16px;
-          height:16px;
-          border-radius:50%;
-          background:${color};
-          border:2px solid #ffffff;
-          box-shadow:0 1px 5px rgba(0,0,0,.35);
-        "></span>
-      `,
+      html: dot,
       iconSize: [20, 20],
-      iconAnchor: [10, 10]
+      iconAnchor: [10, 10],
     });
   }
 
@@ -414,10 +329,10 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
       `Category: ${hotspot.crimeCategory}`,
       `Severity: ${hotspot.severity}`,
       `Case status: ${hotspot.caseStatus}`,
-      `Last reported: ${hotspot.lastReported.toLocaleDateString()}`
+      `Last reported: ${new Date(hotspot.lastReported).toLocaleDateString()}`,
     ];
 
-    details.forEach(detail => {
+    details.forEach((detail) => {
       const line = document.createElement('p');
       line.textContent = detail;
       line.style.margin = '5px 0';
@@ -426,14 +341,24 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
 
     const note = document.createElement('small');
     note.textContent = 'Synthetic demonstration data';
-    note.style.color = '#64748B';
+    note.style.color = this.themeColor('--ct-text-secondary');
     container.appendChild(note);
 
     return container;
   }
 
+  private themeColor(token: string): string {
+    return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+  }
+
+  retryTiles(): void {
+    this.tileUnavailable.set(false);
+    this.tileLayer?.redraw();
+  }
+
   ngOnDestroy(): void {
     this.filtersEffect.destroy();
+    this.resizeObserver?.disconnect();
 
     if (this.map) {
       this.map.remove();

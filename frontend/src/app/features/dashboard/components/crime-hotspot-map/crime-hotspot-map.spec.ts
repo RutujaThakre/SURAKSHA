@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PLATFORM_ID } from '@angular/core';
 import { CrimeHotspotMap } from './crime-hotspot-map';
 
 describe('CrimeHotspotMap', () => {
@@ -8,6 +9,7 @@ describe('CrimeHotspotMap', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CrimeHotspotMap],
+      providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CrimeHotspotMap);

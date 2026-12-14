@@ -1,7 +1,6 @@
-
 <nav class="sidebar-navigation" aria-label="Main navigation">
   <div class="navigation-section">
-    <span class="navigation-heading">WORKSPACE</span>
+    <span class="navigation-heading">{{ 'workspace' | tr }}</span>
 
     <mat-nav-list>
       @for (item of navigationItems; track item.route) {
@@ -9,8 +8,9 @@
           mat-list-item
           [routerLink]="item.route"
           routerLinkActive="active-link"
-          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
-          [attr.aria-label]="item.label"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          [attr.aria-label]="item.labelKey | tr"
           (click)="navigate.emit()"
         >
           <mat-icon matListItemIcon aria-hidden="true">
@@ -18,7 +18,7 @@
           </mat-icon>
 
           <span matListItemTitle>
-            {{ item.label }}
+            {{ item.labelKey | tr }}
           </span>
         </a>
       }

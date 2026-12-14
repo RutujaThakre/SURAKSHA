@@ -1,0 +1,42 @@
+{
+  "countries": ["India"],
+  "states": ["Maharashtra", "Gujarat", "Madhya Pradesh", "Goa", "Rajasthan"],
+  "districtsByState": {
+    "Maharashtra": ["Nagpur", "Pune", "Mumbai", "Nashik", "Amravati", "Wardha"],
+    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot"],
+    "Madhya Pradesh": ["Bhopal", "Indore", "Jabalpur", "Gwalior"],
+    "Goa": ["North Goa", "South Goa"],
+    "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota"]
+  },
+  "citiesByDistrict": {
+    "Nagpur": ["Nagpur City", "Kamptee", "Hingna", "Katol"],
+    "Pune": ["Pune City", "Pimpri-Chinchwad", "Baramati"],
+    "Mumbai": ["Mumbai City", "Andheri", "Bandra"],
+    "Nashik": ["Nashik City", "Malegaon", "Sinnar"],
+    "Amravati": ["Amravati City", "Achalpur"],
+    "Wardha": ["Wardha City", "Hinganghat"],
+    "Ahmedabad": ["Ahmedabad City", "Dholka"],
+    "Surat": ["Surat City", "Bardoli"],
+    "Vadodara": ["Vadodara City", "Dabhoi"],
+    "Rajkot": ["Rajkot City", "Gondal"],
+    "Bhopal": ["Bhopal City", "Berasia"],
+    "Indore": ["Indore City", "Mhow"],
+    "Jabalpur": ["Jabalpur City", "Sihora"],
+    "Gwalior": ["Gwalior City", "Dabra"],
+    "North Goa": ["Panaji", "Mapusa"],
+    "South Goa": ["Margao", "Vasco da Gama"],
+    "Jaipur": ["Jaipur City", "Amer"],
+    "Jodhpur": ["Jodhpur City", "Bilara"],
+    "Udaipur": ["Udaipur City", "Fatehnagar"],
+    "Kota": ["Kota City", "Ramganj Mandi"]
+  },
+  "dateRanges": ["1", "7", "30", "90", "180", "365", "all"],
+  "crimeCategories": ["Theft", "Assault", "Murder", "Fraud", "Cybercrime", "Robbery", "Other"],
+  "severityLevels": ["Low", "Medium", "High", "Critical"],
+  "caseStatuses": [
+    { "label": "Open", "value": "open" },
+    { "label": "Under Investigation", "value": "investigation" },
+    { "label": "Pending", "value": "pending" },
+    { "label": "Closed", "value": "closed" }
+  ]
+}

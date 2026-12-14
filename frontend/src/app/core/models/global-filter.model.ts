@@ -1,5 +1,4 @@
-
-export interface DashboardFilters {
+export interface DashboardFilter {
   country: string;
   state: string;
   district: string;
@@ -10,13 +9,13 @@ export interface DashboardFilters {
   caseStatus: string;
 }
 
-export const DEFAULT_DASHBOARD_FILTERS: DashboardFilters = {
-  country: 'India',
-  state: '',
-  district: '',
-  city: '',
-  dateRange: '30',
+export const DEFAULT_DASHBOARD_FILTERS: DashboardFilter = {
+  country: 'all',
+  state: 'all',
+  district: 'all',
+  city: 'all',
+  dateRange: 'all',
   crimeCategory: 'all',
   severity: 'all',
-  caseStatus: 'all'
+  caseStatus: 'all',
 };

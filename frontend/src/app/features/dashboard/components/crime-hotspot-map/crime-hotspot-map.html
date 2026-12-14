@@ -1,64 +1,73 @@
-
-<section class="map-card">
-  <div class="map-header">
+<section #mapCard class="map-card" aria-labelledby="map-title">
+  <header class="map-header">
     <div>
-      <h2>Crime Hotspots</h2>
-      <p class="map-subtitle">
-        Geographic distribution of reported crime activity
-      </p>
+      <h2 id="map-title">{{ 'Crime Hotspots' | tr }}</h2>
+      <p class="map-subtitle">{{ 'Synthetic historical hotspot observations' | tr }}</p>
     </div>
 
-    <div class="map-location">
-      <span class="location-dot"></span>
-      Nagpur, Maharashtra
+    <div class="map-actions">
+      <div class="map-location">
+        <span class="location-dot" aria-hidden="true"></span>
+        Nagpur, Maharashtra
+      </div>
+      <button
+        class="fullscreen-button"
+        type="button"
+        (click)="toggleFullscreen()"
+        [attr.aria-pressed]="isFullscreen()"
+      >
+        {{ (isFullscreen() ? 'exitFullscreen' : 'viewFullscreen') | tr }}
+      </button>
     </div>
-  </div>
+  </header>
 
-  <div class="map-summary">
-    <div class="summary-item">
-      <span class="summary-label">Visible hotspots</span>
-      <strong>{{ visibleHotspots().length }}</strong>
-    </div>
-
-    <div class="summary-item">
-      <span class="summary-label">Incidents represented</span>
-      <strong>{{ totalIncidents() }}</strong>
-    </div>
-
-    <span class="demo-label">Synthetic data</span>
-  </div>
+  @if (fullscreenError()) {
+    <p class="fullscreen-error" role="alert">{{ 'fullscreenUnavailable' | tr }}</p>
+  }
 
   <div
     #mapContainer
     class="map-canvas"
-    aria-label="Interactive crime hotspot map of Nagpur">
+    role="region"
+    aria-label="Interactive crime hotspot map of Nagpur"
+  >
+    @if (tileUnavailable()) {
+      <div class="tile-error" role="status">
+        {{ 'Map tiles unavailable. Hotspot list remains available.' | tr }}
+        <button type="button" (click)="retryTiles()">{{ 'Retry map' | tr }}</button>
+      </div>
+    }
   </div>
 
-  <div class="map-footer">
+  @if (dataLoading()) {
+    <p class="data-state" role="status">{{ 'loading' | tr }}</p>
+  } @else if (dataError()) {
+    <p class="data-state" role="alert">
+      {{ 'Hotspot data could not be loaded.' | tr }}
+      <button type="button" (click)="loadHotspots()">{{ 'retry' | tr }}</button>
+    </p>
+  }
+
+  <footer class="map-footer">
     <div class="legend">
       <span class="legend-item">
-        <i class="legend-dot low"></i>
-        Low
+        <span class="legend-dot low" aria-hidden="true"></span>
+        {{ 'Low' | tr }}
       </span>
-
       <span class="legend-item">
-        <i class="legend-dot medium"></i>
-        Medium
+        <span class="legend-dot medium" aria-hidden="true"></span>
+        {{ 'Medium' | tr }}
       </span>
-
       <span class="legend-item">
-        <i class="legend-dot high"></i>
-        High
+        <span class="legend-dot high" aria-hidden="true"></span>
+        {{ 'High' | tr }}
       </span>
-
       <span class="legend-item">
-        <i class="legend-dot critical"></i>
-        Critical
+        <span class="legend-dot critical" aria-hidden="true"></span>
+        {{ 'Critical' | tr }}
       </span>
     </div>
 
-    <span class="map-hint">
-      Select a marker for hotspot details
-    </span>
-  </div>
+    <span class="map-hint">Select a marker for hotspot details</span>
+  </footer>
 </section>

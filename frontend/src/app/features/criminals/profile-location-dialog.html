@@ -1,0 +1,50 @@
+<h2 mat-dialog-title id="last-location-title">{{ 'lastKnownLocation' | tr }}</h2>
+<mat-dialog-content>
+  <mat-card appearance="outlined" class="location-card">
+    <mat-card-header>
+      <mat-card-title>{{ data.profile.name }}</mat-card-title>
+      <mat-card-subtitle>{{ data.profile.alias }} · {{ data.profile.id }}</mat-card-subtitle>
+    </mat-card-header>
+
+    @if (data.lastLocation; as location) {
+      <mat-card-content>
+        <p class="observation-label">{{ 'latestObservation' | tr }}</p>
+        <div class="table-scroll">
+          <table mat-table [dataSource]="[location]" aria-label="Last known location details">
+            <ng-container matColumnDef="recordedAt">
+              <th mat-header-cell *matHeaderCellDef>{{ 'observedAt' | tr }}</th>
+              <td mat-cell *matCellDef="let row">
+                {{ row.recordedAt | date: 'medium' : undefined : i18n.locale() }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="location">
+              <th mat-header-cell *matHeaderCellDef>{{ 'location' | tr }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.locationName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="coordinates">
+              <th mat-header-cell *matHeaderCellDef>{{ 'coordinates' | tr }}</th>
+              <td mat-cell *matCellDef="let row">{{ coordinates() }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="mappingStatus">
+              <th mat-header-cell *matHeaderCellDef>{{ 'mappingStatus' | tr }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.mappingStatus }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      </mat-card-content>
+    } @else {
+      <mat-card-content>
+        <p class="empty-location">{{ 'noLocation' | tr }}</p>
+      </mat-card-content>
+    }
+  </mat-card>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="close()">{{ 'close' | tr }}</button>
+</mat-dialog-actions>

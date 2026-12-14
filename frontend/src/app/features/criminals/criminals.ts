@@ -4,6 +4,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { forkJoin } from 'rxjs';
 import { I18n } from '../../core/services/i18n';
 import { TranslatePipe } from '../../core/services/translate.pipe';
@@ -16,7 +17,7 @@ export interface ProfileTableRow {
 }
 
 @Component({
-  imports: [DatePipe, MatButtonModule, MatTableModule, TranslatePipe],
+  imports: [DatePipe, MatButtonModule, MatTableModule, ScrollingModule, TranslatePipe],
   selector: 'app-criminals',
   styleUrl: './criminals.scss',
   templateUrl: './criminals.html',
@@ -35,6 +36,8 @@ export class Criminals implements OnInit {
     'actions',
   ];
 
+  readonly trackByProfileId = (_index: number, row: ProfileTableRow): string => row.profile.id;
+
   constructor(
     private readonly http: HttpClient,
     private readonly dialog: MatDialog,
@@ -50,7 +53,7 @@ export class Criminals implements OnInit {
     this.failed.set(false);
 
     forkJoin({
-      profiles: this.http.get<LocationProfile[]>('/mock-data/profiles.json'),
+      profiles: this.http.get<LocationProfile[]>('/mock-data/criminals-profiles.json'),
       records: this.http.get<LocationRecord[]>('/mock-data/location-records.json'),
     }).subscribe({
       next: ({ profiles, records }) => {

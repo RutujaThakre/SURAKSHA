@@ -38,13 +38,22 @@
   color: var(--ct-text-primary);
 }
 .table-scroll {
+  width: 100%;
   max-width: 100%;
-  overflow-x: auto;
+  min-width: 0;
+}
+.table-viewport {
+  display: block;
+  width: 100%;
+  height: min(65vh, 620px);
+  min-height: 300px;
+  overflow: auto;
 }
 table {
   width: 100%;
   min-width: 900px;
   background: transparent;
+  table-layout: fixed;
 }
 th {
   background: var(--ct-background);
@@ -53,8 +62,24 @@ th {
   font-weight: 650;
   white-space: nowrap;
 }
+.table-viewport .mat-mdc-header-row,
+.table-viewport .mat-mdc-header-cell {
+  background-color: var(--ct-surface);
+}
+.table-viewport .mat-mdc-header-cell {
+  z-index: 2;
+}
+.table-viewport .mat-mdc-row,
+.table-viewport .mat-mdc-cell {
+  height: 64px;
+  max-height: 64px;
+}
+.table-viewport .mat-mdc-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 td {
-  height: 60px;
   color: var(--ct-text-primary);
   border-bottom-color: var(--ct-border);
 }

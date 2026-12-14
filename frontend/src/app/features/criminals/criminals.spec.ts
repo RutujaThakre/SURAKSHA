@@ -19,7 +19,7 @@ describe('Criminals', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/mock-data/profiles.json').flush([
+    http.expectOne('/mock-data/criminals-profiles.json').flush([
       {
         id: 'CT-DEMO-1001',
         name: 'Alex Morgan',

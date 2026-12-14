@@ -9,7 +9,7 @@
     "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota"]
   },
   "citiesByDistrict": {
-    "Nagpur": ["Nagpur City", "Kamptee", "Hingna", "Katol"],
+    "Nagpur": ["Nagpur", "Kamptee", "Hingna", "Katol"],
     "Pune": ["Pune City", "Pimpri-Chinchwad", "Baramati"],
     "Mumbai": ["Mumbai City", "Andheri", "Bandra"],
     "Nashik": ["Nashik City", "Malegaon", "Sinnar"],

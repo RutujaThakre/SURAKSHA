@@ -169,6 +169,7 @@ export class DashboardFilters implements OnInit {
   }
 
   applyFilters(): void {
+    
     const currentFilters = this.filters();
 
     this.globalFilterService.apply(currentFilters);

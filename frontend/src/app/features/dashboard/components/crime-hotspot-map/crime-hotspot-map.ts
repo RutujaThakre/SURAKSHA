@@ -18,14 +18,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import * as L from 'leaflet';
 import {
   HeatLayer as PluginHeatLayer,
   type HeatLatLng,
   type HeatLayerOptions as PluginHeatLayerOptions,
 } from 'leaflet.heat';
-import 'leaflet.markercluster';
 
+import L from '../../../../core/leaflet';
 import { GlobalFilter } from '../../../../core/services/global-filter';
 import { DashboardFilter } from '../../../../core/models/global-filter.model';
 import { Hotspot } from '../../models/hotspot.model';

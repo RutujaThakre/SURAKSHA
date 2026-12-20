@@ -13,8 +13,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import * as L from 'leaflet';
-import 'leaflet.markercluster';
+import L from '../../core/leaflet';
 import { LocationRecord, isValidPoint, toLeafletPoint } from './location.models';
 import { Theme } from '../../core/services/theme';
 

@@ -2,8 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { I18n } from '../../core/services/i18n';
 import { Criminals } from './criminals';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 describe('Criminals', () => {
   let component: Criminals;
@@ -62,5 +63,25 @@ describe('Criminals', () => {
 
   it('shows the latest recorded location for each profile row', () => {
     expect(component.rows()[0].lastLocation?.id).toBe('REC-NEW');
+  });
+
+  it('keeps profile dates visible when switching languages', async () => {
+    const i18n = TestBed.inject(I18n);
+    const page: HTMLElement = fixture.nativeElement;
+    const lastSeen = () => page.querySelector('.mat-column-lastSeen.mat-mdc-cell')?.textContent;
+    await vi.waitFor(() => expect(lastSeen()).toContain('Dec'));
+
+    for (const [language, month] of [
+      ['hi', 'दिस'],
+      ['mr', 'डिसें'],
+      ['en', 'Dec'],
+    ] as const) {
+      i18n.setLanguage(language);
+      await fixture.whenStable();
+
+      expect(lastSeen()).toContain(month);
+    }
+
+    TestBed.inject(HttpTestingController).verify();
   });
 });

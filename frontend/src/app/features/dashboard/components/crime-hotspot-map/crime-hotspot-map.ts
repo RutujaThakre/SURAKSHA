@@ -193,7 +193,7 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
       blur: 22,
       maxZoom: 16,
       max: 1,
-      minOpacity: 0.35,
+      minOpacity: 0.65,
       gradient: {
         0.25: this.themeColor('--ct-green'),
         0.5: this.themeColor('--ct-saffron'),

@@ -1,5 +1,13 @@
+import { registerLocaleData } from '@angular/common';
+import localeHi from '@angular/common/locales/hi';
+import localeMr from '@angular/common/locales/mr';
 import { Injectable, inject } from '@angular/core';
 import { AppLanguage, Theme } from './theme';
+
+registerLocaleData(localeHi);
+registerLocaleData(localeMr);
+
+const locales: Record<AppLanguage, string> = { en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' };
 
 const messages: Record<AppLanguage, Record<string, string>> = {
   en: {
@@ -500,7 +508,7 @@ export class I18n {
     { id: 'hi', label: 'हिन्दी' },
     { id: 'mr', label: 'मराठी' },
   ];
-  readonly locale = () => ({ en: 'en-IN', hi: 'hi-IN', mr: 'mr-IN' })[this.language()];
+  readonly locale = () => locales[this.language()];
 
   text(key: string): string {
     const language = this.language();

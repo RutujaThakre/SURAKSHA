@@ -30,16 +30,13 @@ export class Theme {
       const root = this.document.documentElement;
 
       root.setAttribute('data-theme', this.theme());
-
       root.classList.toggle('a11y-large-text', this.largeText());
-
       root.classList.toggle('a11y-high-contrast', this.highContrast());
-
       root.classList.toggle('a11y-reduced-motion', this.reducedMotion());
       root.lang = this.language();
 
       try {
-        this.document.defaultView?.localStorage.setItem(
+        this.document.defaultView?.sessionStorage.setItem(
           PREFERENCES_KEY,
           JSON.stringify({
             theme: this.theme(),
@@ -65,7 +62,7 @@ export class Theme {
     };
     try {
       const saved: unknown = JSON.parse(
-        this.document.defaultView?.localStorage.getItem(PREFERENCES_KEY) ?? 'null',
+        this.document.defaultView?.sessionStorage.getItem(PREFERENCES_KEY) ?? 'null',
       );
       if (typeof saved !== 'object' || saved === null) return defaults;
       const value = saved as Partial<ThemePreferences>;

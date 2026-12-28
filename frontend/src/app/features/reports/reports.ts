@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import Highcharts from 'highcharts/esm/highcharts';
+import Accessibility from 'highcharts/modules/accessibility';
 import { catchError, from, map, mergeMap, Observable, of, toArray } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { I18n } from '../../core/services/i18n';

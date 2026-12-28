@@ -154,6 +154,7 @@ export class CrimeHotspotMap implements AfterViewInit, OnDestroy {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     });
+    
     this.tileLayer.on('tileerror', () => this.tileUnavailable.set(true));
     this.tileLayer.on('tileload', () => this.tileUnavailable.set(false));
     this.tileLayer.addTo(this.map);

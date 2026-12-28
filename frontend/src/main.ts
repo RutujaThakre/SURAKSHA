@@ -3,7 +3,7 @@ import { appConfig } from './app/app.config';
 import { App } from './app/app';
 
 try {
-  const stored = localStorage.getItem('crimetrack-ui-preferences');
+  const stored = sessionStorage.getItem('crimetrack-ui-preferences');
   if (stored) {
     const preferences: unknown = JSON.parse(stored);
     if (typeof preferences === 'object' && preferences !== null) {

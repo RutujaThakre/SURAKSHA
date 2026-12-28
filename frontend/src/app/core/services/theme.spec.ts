@@ -5,7 +5,7 @@ describe('Theme', () => {
   let service: Theme;
 
   beforeEach(() => {
-    localStorage.removeItem('crimetrack-ui-preferences');
+    sessionStorage.removeItem('crimetrack-ui-preferences');
     TestBed.configureTestingModule({});
     service = TestBed.inject(Theme);
   });
@@ -19,7 +19,7 @@ describe('Theme', () => {
     service.toggleHighContrast();
     TestBed.flushEffects();
 
-    const saved = JSON.parse(localStorage.getItem('crimetrack-ui-preferences') ?? '{}') as {
+    const saved = JSON.parse(sessionStorage.getItem('crimetrack-ui-preferences') ?? '{}') as {
       theme: string;
       highContrast: boolean;
     };
